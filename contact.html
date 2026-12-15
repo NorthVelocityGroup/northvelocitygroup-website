@@ -70,18 +70,16 @@
       <p class="briefing-or">If you'd rather write first, share a few details below and we'll follow up to find a time that works.</p>
 
       <!--
-        This form submits to FormSubmit, a form-forwarding service, no backend required.
-        Submissions are emailed to pen.vanburen@gmail.com.
-        IMPORTANT: the first submission triggers a one-time confirmation email to that
-        inbox. It must be clicked to activate delivery. Once northvelocitygroup.com
-        email is live, swap the address below for the permanent one.
+        This form sends through Web3Forms (api.web3forms.com) in the background,
+        with hCaptcha on the page and a hidden botcheck trap. Submissions go to the
+        email on the Web3Forms account. hCaptcha must stay enabled as the spam
+        option in the Web3Forms dashboard.
       -->
-      <form class="contact-form" id="contactForm" action="https://formsubmit.co/fefd0d2fb4afcdee68cf9e70d8ebda6c" method="POST">
-      <input type="hidden" name="_subject" value="New inquiry | North Velocity Group website">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="true">
-      <input type="hidden" name="_next" value="https://northvelocitygroup.com/thank-you.html">
-      <input type="text" name="_honey" style="display:none">
+      <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="c7a5fb17-c9e6-40ba-a550-f9955c0691d8">
+      <input type="hidden" name="subject" value="New inquiry | North Velocity Group website">
+      <input type="hidden" name="from_name" value="North Velocity Group website">
+      <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
 
       <div class="form-row">
         <label>Full Name
@@ -102,8 +100,10 @@
       <label>How can we help?
         <textarea name="Message" rows="5" required placeholder="A sentence or two on what you're working through is plenty to start."></textarea>
       </label>
+      <div class="h-captcha" data-captcha="true"></div>
       <button type="submit" class="btn btn-solid">Send Message<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="form-note">Sent directly to our team. We reply within three business days.</p>
+      <p class="form-note" id="formStatus" role="status" aria-live="polite"></p>
     </form>
     </div>
   </div>
@@ -231,21 +231,46 @@ input:focus, textarea:focus{ border-color:var(--gold); outline:none; }
   const sendBtn = contactForm.querySelector('button[type="submit"]');
   const sendLabel = sendBtn.firstChild;
   const sendDefault = sendLabel.textContent;
-  contactForm.addEventListener('submit', () => {
+  const formStatus = document.getElementById('formStatus');
+  function resetBtn(){
+    sendBtn.disabled = false;
+    sendBtn.style.opacity = '';
+    sendBtn.style.cursor = '';
+    sendLabel.textContent = sendDefault;
+  }
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(contactForm);
+    if (!data.get('h-captcha-response')) {
+      formStatus.textContent = 'Please complete the captcha check above, then press Send.';
+      return;
+    }
     sendBtn.disabled = true;
     sendBtn.style.opacity = '0.7';
     sendBtn.style.cursor = 'wait';
     sendLabel.textContent = 'Sending, please wait';
-  });
-  window.addEventListener('pageshow', (e) => {
-    if (e.persisted) {
-      sendBtn.disabled = false;
-      sendBtn.style.opacity = '';
-      sendBtn.style.cursor = '';
-      sendLabel.textContent = sendDefault;
+    formStatus.textContent = '';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: data
+      });
+      const json = await res.json();
+      if (json.success) {
+        window.location.href = 'thank-you.html';
+      } else {
+        formStatus.textContent = 'Your message could not be sent: ' + (json.message || 'please try again.');
+        if (window.hcaptcha) { try { hcaptcha.reset(); } catch (_) {} }
+        resetBtn();
+      }
+    } catch (err) {
+      formStatus.textContent = 'Something went wrong sending your message. Please try again.';
+      resetBtn();
     }
   });
 </script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 
 </body>
 </html>
