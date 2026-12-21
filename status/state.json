@@ -11,6 +11,10 @@
     "since": "2026-12-21T19:49:08+00:00",
     "status": "ok"
   },
+  "aws": {
+    "since": "2026-12-21T20:03:02+00:00",
+    "status": "degraded"
+  },
   "bitbucket": {
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
@@ -63,6 +67,14 @@
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
   },
+  "google-cloud": {
+    "since": "2026-12-21T20:03:02+00:00",
+    "status": "ok"
+  },
+  "google-workspace": {
+    "since": "2026-12-21T20:03:02+00:00",
+    "status": "ok"
+  },
   "hubspot": {
     "since": "2026-12-21T19:49:08+00:00",
     "status": "ok"
@@ -77,6 +89,14 @@
   },
   "loom": {
     "since": "2026-12-21T19:55:43+00:00",
+    "status": "ok"
+  },
+  "microsoft-365": {
+    "since": "2026-12-21T20:03:02+00:00",
+    "status": "ok"
+  },
+  "microsoft-azure": {
+    "since": "2026-12-21T20:03:02+00:00",
     "status": "ok"
   },
   "miro": {
@@ -107,6 +127,10 @@
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
   },
+  "okta": {
+    "since": "2026-12-21T20:03:02+00:00",
+    "status": "ok"
+  },
   "openai": {
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
@@ -131,8 +155,16 @@
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
   },
+  "salesforce": {
+    "since": "2026-12-21T20:03:02+00:00",
+    "status": "ok"
+  },
   "sap-for-me": {
     "since": "2026-12-21T19:55:43+00:00",
+    "status": "ok"
+  },
+  "slack": {
+    "since": "2026-12-21T20:03:02+00:00",
     "status": "ok"
   },
   "smartsheet": {
