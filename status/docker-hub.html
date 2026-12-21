@@ -140,6 +140,11 @@
       <h2>Common questions</h2>
       <h3>Is Docker Hub down right now?</h3>
       <p>Docker reports that Docker Hub has an outage. See the incident details above.</p>
+      <h3>Why do deployments fail when Docker Hub is down?</h3>
+      <p>Many build and deployment pipelines download container images from Docker Hub. If it cannot be reached, new deployments and scaling events can fail.</p>
+      <h3>How can teams reduce the impact?</h3>
+      <p>Mirroring frequently used images into a private registry, such as those offered by AWS, Azure or Google Cloud, lets deployments keep working during a Docker Hub outage.</p>
+      
       <h3>Is this Docker&#x27;s official page?</h3>
       <p>No. North Velocity Group is independent and reads Docker&#x27;s public status feed. Always confirm with the vendor before acting.</p>
       <h3>Why might Docker Hub fail for me when the status is green?</h3>
