@@ -46,6 +46,9 @@
 .st-tile{ display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--navy-raised); border:1px solid var(--line-soft); border-radius:6px; padding:14px 18px; color:var(--stone); }
 .st-tile:hover{ border-color:var(--gold); }
 .st-tile.is-soon{ background:transparent; color:var(--silver); }
+.st-tile.has-note{ flex-direction:column; align-items:stretch; gap:6px; }
+.st-tile-top{ display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.st-tile-note{ font-size:12px; line-height:1.4; color:var(--gold-light); }
 .st-tile.is-warn{ border-color:rgba(232,176,75,.45); } .st-tile.is-bad{ border-color:rgba(242,120,92,.45); }
 .st-state{ display:flex; align-items:center; gap:8px; font-size:13px; white-space:nowrap; }
 .st-card{ margin-top:32px; background:var(--navy-raised); border:1px solid var(--line); border-radius:6px; padding:32px; display:flex; flex-wrap:wrap; gap:24px 32px; align-items:center; justify-content:space-between; }
