@@ -858,6 +858,36 @@ def build_detail(cfg, service, services, results, state):
     return page(title, desc, f"{settings['site_url']}/status/{slug}.html", body, settings["launched"])
 
 
+
+SITEMAP = os.path.join(REPO_ROOT, "sitemap.xml")
+START, END = "<!-- outage-tracker:start -->", "<!-- outage-tracker:end -->"
+
+
+def update_sitemap(cfg, services, state):
+    """Keep the Outage Tracker pages listed in the site's sitemap, between markers.
+    lastmod is the last status change, so the file only changes when a status does."""
+    if not cfg["settings"].get("launched"):
+        return
+    site = cfg["settings"]["site_url"]
+    def day(iso):
+        return iso[:10] if iso else None
+    connected = [s for s in services if s.get("feed")]
+    all_since = [state[s["slug"]]["since"] for s in connected if state.get(s["slug"], {}).get("since")]
+    rows = [(f"{site}/status/", day(max(all_since)) if all_since else None, "0.9")]
+    rows += [(f"{site}/status/{s['slug']}.html", day(state.get(s["slug"], {}).get("since")), "0.7") for s in connected]
+    block = START + "\n" + "".join(
+        f"  <url>\n    <loc>{loc}</loc>\n" + (f"    <lastmod>{mod}</lastmod>\n" if mod else "")
+        + f"    <changefreq>hourly</changefreq>\n    <priority>{pri}</priority>\n  </url>\n"
+        for loc, mod, pri in rows) + "  " + END
+    with open(SITEMAP, encoding="utf-8") as f:
+        xml = f.read()
+    if START in xml:
+        xml = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda m: block, xml, flags=re.S)
+    else:
+        xml = xml.replace("</urlset>", "  " + block + "\n</urlset>")
+    with open(SITEMAP, "w", encoding="utf-8") as f:
+        f.write(xml)
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -899,6 +929,7 @@ def main():
         if s.get("feed"):
             write(s["slug"] + ".html", build_detail(cfg, s, services, results, new_state))
     write("state.json", json.dumps(new_state, indent=2, sort_keys=True) + "\n")
+    update_sitemap(cfg, services, new_state)
 
     summary = ", ".join(f"{k}={v['status']}" for k, v in sorted(new_state.items()))
     print(f"Wrote {len(results) + 1} pages. {summary}")

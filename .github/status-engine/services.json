@@ -1,5 +1,5 @@
 {
-  "settings": {"site_url": "https://northvelocitygroup.com", "launched": false, "check_interval_minutes": 15},
+  "settings": {"site_url": "https://northvelocitygroup.com", "launched": true, "check_interval_minutes": 15},
   "categories": ["Cloud infrastructure", "Network & CDN", "Productivity & collaboration", "Atlassian", "Work management", "CRM, ERP & business apps", "Identity & security", "Developer & DevOps", "Data & analytics", "Observability", "AI & automation"],
   "services": [
     {"name": "AWS", "slug": "aws", "vendor": "Amazon", "category": "Cloud infrastructure", "official": "https://health.aws.amazon.com/health/status", "reader": "aws", "feed": "https://health.aws.amazon.com/public/currentevents", "impact": "Websites, apps and internal systems hosted on AWS can slow down or go offline. Because so many vendors run on AWS, one AWS problem can surface as outages in other tools too.", "note": "AWS reports issues region by region. We show an outage when three or more regions are disrupted, and degraded service for smaller regional events."},
