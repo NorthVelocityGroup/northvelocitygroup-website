@@ -1,0 +1,47 @@
+# Rebuilds the /status pages from vendor status feeds.
+# Runs every 15 minutes, and can also be started by hand from the Actions tab.
+# It commits only when a status or incident actually changed, so the site
+# republishes only when there is something new to show.
+
+name: Update status pages
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status-pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the website files
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read vendor feeds and rebuild pages
+        run: python3 .github/status-engine/build.py
+
+      - name: Save changes, if any
+        run: |
+          git config user.name "NVG Status Engine"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add status
+          if git diff --cached --quiet; then
+            echo "No status changes."
+            exit 0
+          fi
+          git commit -m "Status update"
+          git pull --rebase origin main
+          git push origin HEAD:main
