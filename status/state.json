@@ -1,0 +1,62 @@
+{
+  "asana": {
+    "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  },
+  "box": {
+    "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  },
+  "confluence": {
+    "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  },
+  "confluent-cloud": {
+    "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  },
+  "duo": {
+    "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  },
+  "elastic-cloud": {
+    "since": "2026-12-21T19:49:08+00:00",
+    "status": "outage"
+  },
+  "hubspot": {
+    "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  },
+  "jira": {
+    "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  },
+  "jira-service-management": {
+    "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  },
+  "monday": {
+    "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  },
+  "mongodb-cloud": {
+    "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  },
+  "palo-alto-networks": {
+    "since": "2026-12-21T19:49:08+00:00",
+    "status": "degraded"
+  },
+  "smartsheet": {
+    "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  },
+  "snowflake": {
+    "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  },
+  "uipath": {
+    "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  }
+}
