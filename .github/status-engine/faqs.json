@@ -1,0 +1,652 @@
+{
+  "aws": [
+    {
+      "q": "Why do other apps break when AWS has a problem?",
+      "a": "A large share of software companies host their products on AWS. When an AWS region has trouble, tools that run there can fail too, even though their own status pages may not mention AWS. If several services on this tracker go red at once, check whether AWS has an incident in the same region."
+    },
+    {
+      "q": "How can I tell if my own AWS account is affected?",
+      "a": "The public status only shows broad events. The AWS Health Dashboard inside the AWS Management Console shows events that affect your specific account and resources."
+    }
+  ],
+  "microsoft-azure": [
+    {
+      "q": "My Azure resources are failing but the status here is green. Why?",
+      "a": "Microsoft only posts widespread Azure issues publicly. Problems limited to certain subscriptions or resources appear in Azure Service Health in the Azure portal, which your cloud team can check and set alerts on."
+    },
+    {
+      "q": "Does an Azure problem affect Microsoft 365?",
+      "a": "Sometimes. Microsoft 365 and Azure share Microsoft's sign in service, Microsoft Entra ID, so an identity problem can affect both. Check the Microsoft 365 page on this tracker as well."
+    }
+  ],
+  "google-cloud": [
+    {
+      "q": "How do I see whether my Google Cloud projects are affected?",
+      "a": "The public dashboard shows broad incidents. Personalized Service Health in the Google Cloud console shows incidents that affect your own projects."
+    },
+    {
+      "q": "Is Google Cloud the same as Google Workspace?",
+      "a": "No. Google Cloud runs infrastructure, data and AI services for businesses, while Google Workspace is Gmail, Meet, Drive and Docs. They report status separately, and Workspace has its own page on this tracker."
+    }
+  ],
+  "oracle-cloud": [
+    {
+      "q": "Does this include Oracle's business applications?",
+      "a": "This tracks Oracle Cloud Infrastructure (OCI), the platform underneath. Oracle's SaaS products, such as Fusion applications and NetSuite, publish their status separately."
+    },
+    {
+      "q": "Where can my team see issues for our own tenancy?",
+      "a": "Announcements in the OCI Console list events that affect your tenancy, including maintenance and incidents."
+    }
+  ],
+  "ibm-cloud": [
+    {
+      "q": "What does this status cover?",
+      "a": "We read incidents from IBM Cloud's public notifications feed. Product announcements and deprecation notices in that feed are left out."
+    },
+    {
+      "q": "Where can my team see account specific notices?",
+      "a": "The notifications area of the IBM Cloud console shows incidents and maintenance that apply to your account."
+    }
+  ],
+  "digitalocean": [
+    {
+      "q": "Does a DigitalOcean incident mean my site is down?",
+      "a": "Not always. Many incidents affect one region or only the control panel and API. Servers that are already running often keep serving traffic while you are unable to make changes."
+    },
+    {
+      "q": "How do I know if my region is involved?",
+      "a": "Read the incident details on this page. DigitalOcean names the affected data center regions, such as NYC3 or FRA1, in its updates."
+    }
+  ],
+  "heroku": [
+    {
+      "q": "Is Heroku part of Salesforce?",
+      "a": "Yes. Heroku is owned by Salesforce but runs its own platform and status reporting, which is why it has a separate page here."
+    },
+    {
+      "q": "What do Apps, Data and Tools mean on Heroku's status?",
+      "a": "Heroku reports three areas. Apps covers running applications, Data covers managed databases such as Postgres and Redis, and Tools covers the dashboard, command line and deployments."
+    }
+  ],
+  "cloudflare": [
+    {
+      "q": "Why do so many websites fail at once during a Cloudflare outage?",
+      "a": "Cloudflare sits in front of a very large number of websites and apps, handling their traffic and security. When it has a broad problem, many unrelated sites can fail at the same moment."
+    },
+    {
+      "q": "Is a Cloudflare error page always Cloudflare's fault?",
+      "a": "No. Cloudflare branded error pages can also mean the website's own server is down. If Cloudflare shows no incident here, the problem is more likely with the site itself."
+    }
+  ],
+  "akamai": [
+    {
+      "q": "Who relies on Akamai?",
+      "a": "Many large enterprises, banks, media companies and government agencies use Akamai to deliver and protect their websites and apps. An Akamai problem can look like several major sites slowing down together."
+    },
+    {
+      "q": "Where can Akamai customers see account specific issues?",
+      "a": "Akamai Control Center shows alerts and incidents for a customer's own properties and services."
+    }
+  ],
+  "cisco-meraki": [
+    {
+      "q": "If Meraki is down, does my office lose its internet connection?",
+      "a": "Usually not. Meraki devices are managed from the cloud, but they generally keep passing traffic when the cloud dashboard is unreachable. What you lose is the ability to monitor the network and make changes."
+    },
+    {
+      "q": "Where can IT check our own network?",
+      "a": "The Meraki dashboard shows the health of your organization's devices and sites, and Meraki posts broader issues on its status page."
+    }
+  ],
+  "microsoft-365": [
+    {
+      "q": "Teams or Outlook works for some colleagues but not others. Why?",
+      "a": "Microsoft 365 issues are often limited to certain organizations, regions or features, and Microsoft only posts major incidents publicly. Your Microsoft 365 admins can see incidents for your organization under Service health in the admin center."
+    },
+    {
+      "q": "Where can admins get faster Microsoft 365 updates?",
+      "a": "Service health and the Message center in the Microsoft 365 admin center carry the most detailed updates. Microsoft also posts widespread incidents on its Microsoft 365 Status account on X."
+    }
+  ],
+  "google-workspace": [
+    {
+      "q": "Is Gmail down, or just my account?",
+      "a": "If the status here is green, the problem is more likely limited to your organization, device or network. Your Workspace administrators can check alerts in the Google Admin console."
+    },
+    {
+      "q": "Which Workspace products does this cover?",
+      "a": "Google's dashboard covers the core Workspace services, including Gmail, Google Meet, Calendar, Drive, Docs and Chat."
+    }
+  ],
+  "slack": [
+    {
+      "q": "Messages are slow to send. Does that count as an outage?",
+      "a": "Slack labels each problem as an outage, an incident or a notice. We show an outage when Slack declares one, and degraded service for incidents such as delayed messages."
+    },
+    {
+      "q": "Will alerts and bots that post into Slack still work?",
+      "a": "Not always. When Slack's messaging or APIs are affected, automated alerts, workflows and integrations that post into Slack can be delayed or lost, so critical alerts should have a second channel."
+    }
+  ],
+  "zoom": [
+    {
+      "q": "Does this include Zoom Phone and webinars?",
+      "a": "Yes. Zoom's status covers its main products, including Meetings, Zoom Phone, Webinars and Contact Center. Open the incident details to see which product is affected."
+    },
+    {
+      "q": "Zoom fails for me but the status is green. What should I check?",
+      "a": "Zoom's own test page at zoom.us/test checks your audio, video and connection. If that works, the issue is likely your network, VPN or device rather than Zoom."
+    }
+  ],
+  "webex": [
+    {
+      "q": "Which Webex services does this cover?",
+      "a": "This tracks Webex's commercial service, including Meetings, the Webex App and Webex Calling. Webex for Government reports its status separately."
+    },
+    {
+      "q": "Where can admins see more detail?",
+      "a": "Webex Control Hub shows service health and alerts for your organization, and Webex publishes RSS feeds for individual products on its status page."
+    }
+  ],
+  "ringcentral": [
+    {
+      "q": "How do I know whether inbound or outbound calls are affected?",
+      "a": "RingCentral reports status by service and region, such as inbound calling in the Americas. The incident names on this page show exactly which service and region are affected."
+    },
+    {
+      "q": "What should we do if customers cannot reach us?",
+      "a": "Check whether inbound calling is listed above. If it is, set up call forwarding or post an alternate number on your website until RingCentral recovers."
+    }
+  ],
+  "box": [
+    {
+      "q": "Will other apps be affected if Box is down?",
+      "a": "Yes, possibly. Many companies connect Box to tools such as Salesforce, Slack and Microsoft 365, so features that open or save Box files in those tools can fail too."
+    },
+    {
+      "q": "Box is slow only for our office. Is that Box?",
+      "a": "If the status here is green, check your network, VPN or security filtering first. Box issues usually affect many customers and appear here quickly."
+    }
+  ],
+  "dropbox": [
+    {
+      "q": "Can people still work with files during a Dropbox outage?",
+      "a": "Files already synced to a computer usually stay available locally, but changes will not sync and shared links may not open until Dropbox recovers."
+    },
+    {
+      "q": "Does this cover Dropbox Sign?",
+      "a": "This tracks Dropbox's main file service. Dropbox Sign, formerly HelloSign, reports its status separately."
+    }
+  ],
+  "notion": [
+    {
+      "q": "Can we still read our Notion pages during an outage?",
+      "a": "Possibly not. Notion stores pages in the cloud, so wikis, docs and project notes may not load. Teams that rely on Notion for runbooks should keep key procedures somewhere they can reach offline."
+    },
+    {
+      "q": "Does a Notion outage affect Notion AI?",
+      "a": "Notion AI is reported as its own area on Notion's status page, so it can be affected even when core pages work, or the other way around."
+    }
+  ],
+  "miro": [
+    {
+      "q": "What happens to a live workshop if Miro goes down?",
+      "a": "Participants may be unable to open or edit boards. For important sessions, export the board as a PDF or image beforehand so the group can keep going."
+    },
+    {
+      "q": "Are Miro integrations affected?",
+      "a": "Miro boards embedded in tools such as Jira, Confluence, Teams or Slack depend on Miro being available, so they may not load during an outage."
+    }
+  ],
+  "figma": [
+    {
+      "q": "Can designers keep working during a Figma outage?",
+      "a": "Figma runs in the cloud, so editing and sharing can stop. Developers may also be unable to open design files and specifications during handoff."
+    },
+    {
+      "q": "Does this include FigJam and Dev Mode?",
+      "a": "Figma's status covers its products together, including FigJam and Dev Mode. Open the incident details to see which part is affected."
+    }
+  ],
+  "adobe": [
+    {
+      "q": "Which Adobe products does this cover?",
+      "a": "Adobe's status data covers Creative Cloud, Document Cloud (including Acrobat Sign) and Adobe Experience Cloud. The incident names on this page show which product is affected."
+    },
+    {
+      "q": "Can people keep using Photoshop or Acrobat offline?",
+      "a": "Desktop apps such as Photoshop and Acrobat generally keep working for a while after sign in, but cloud features such as syncing, sharing and electronic signature requests depend on Adobe's services."
+    }
+  ],
+  "docusign": [
+    {
+      "q": "What happens to envelopes sent during a Docusign outage?",
+      "a": "Sending and signing can fail or be delayed. Check the incident details on this page, then confirm the status of important envelopes in Docusign once service recovers."
+    },
+    {
+      "q": "Does this cover only eSignature?",
+      "a": "Docusign's health page covers its main products, including eSignature and CLM. The incident title names the product and the incident number."
+    }
+  ],
+  "jira": [
+    {
+      "q": "Does a Jira outage also affect Confluence?",
+      "a": "They are separate products with separate status pages, but they share Atlassian's cloud platform and sign in. A platform wide Atlassian incident can affect both, so check Confluence and Jira Service Management on this tracker too."
+    },
+    {
+      "q": "Does this cover Jira Data Center on our own servers?",
+      "a": "No. This tracks Jira Cloud, which Atlassian hosts. If your company runs Jira Data Center on its own infrastructure, your IT team monitors that system."
+    }
+  ],
+  "jira-service-management": [
+    {
+      "q": "Can employees still submit requests during an outage?",
+      "a": "Possibly not. The customer portal, email intake and agent queues all depend on Jira Service Management. Post an alternate contact method, such as a shared inbox or phone line, while it is down."
+    },
+    {
+      "q": "Is Jira Service Management the same as Jira?",
+      "a": "They run on the same Atlassian platform but are tracked separately. Jira Service Management is used for help desks and service requests, while Jira is used for project and software work."
+    }
+  ],
+  "confluence": [
+    {
+      "q": "How can teams reach critical procedures if Confluence is down?",
+      "a": "Keep a copy of incident runbooks and key procedures outside Confluence, such as exported PDFs, so on call staff can reach them during an outage."
+    },
+    {
+      "q": "Does this cover Confluence Data Center?",
+      "a": "No. This tracks Confluence Cloud, which Atlassian hosts. Self hosted Confluence Data Center is monitored by your own IT team."
+    }
+  ],
+  "bitbucket": [
+    {
+      "q": "Will our builds and deployments fail?",
+      "a": "If Bitbucket Pipelines or Git operations are affected, builds and deployments that pull code from Bitbucket can fail or queue until service returns."
+    },
+    {
+      "q": "Can developers keep working locally?",
+      "a": "Yes. Developers can keep committing on their own computers. They just cannot push, pull or open pull requests until Bitbucket recovers."
+    }
+  ],
+  "trello": [
+    {
+      "q": "Will changes made during an outage be lost?",
+      "a": "Changes made while Trello is unreachable may not save. Wait for service to return, then confirm recent card updates went through."
+    },
+    {
+      "q": "Is Trello part of Atlassian?",
+      "a": "Yes. Trello is owned by Atlassian, but it reports its status on its own page."
+    }
+  ],
+  "opsgenie": [
+    {
+      "q": "Why does an Opsgenie outage matter so much?",
+      "a": "Opsgenie routes alerts to on call staff. If it is down, alerts about other outages may not reach anyone, so teams should have a backup way to page people."
+    },
+    {
+      "q": "What is happening to Opsgenie long term?",
+      "a": "Atlassian has announced it is phasing out Opsgenie and moving its features into Jira Service Management and Compass. Check Atlassian's guidance for your migration timeline."
+    }
+  ],
+  "loom": [
+    {
+      "q": "Can people still watch Loom videos during an outage?",
+      "a": "Possibly not. Recording, uploading and playback all depend on Loom's service, including videos embedded in other tools."
+    },
+    {
+      "q": "Is Loom part of Atlassian?",
+      "a": "Yes. Atlassian acquired Loom, and Loom now reports its status on Atlassian's status platform."
+    }
+  ],
+  "rovo": [
+    {
+      "q": "What is Rovo?",
+      "a": "Rovo is Atlassian's AI assistant and search. It finds and summarizes information across Atlassian tools and connected apps."
+    },
+    {
+      "q": "Does a Rovo outage affect Jira or Confluence?",
+      "a": "Jira and Confluence usually keep working when Rovo has a problem. You lose AI search, chat and agents until it recovers."
+    }
+  ],
+  "asana": [
+    {
+      "q": "Are Asana rules and integrations affected during an outage?",
+      "a": "Yes, they can be. Automated rules, forms and integrations with tools such as Slack or Salesforce may pause and catch up once Asana recovers."
+    },
+    {
+      "q": "Will changes made during an outage be saved?",
+      "a": "Changes made while Asana is unreachable may not save. Confirm recent task updates once service returns."
+    }
+  ],
+  "monday": [
+    {
+      "q": "Do monday.com automations catch up after an outage?",
+      "a": "Automations and integrations may be delayed during an incident. Check that important automated updates ran once monday.com recovers."
+    },
+    {
+      "q": "Does this cover monday CRM and monday dev?",
+      "a": "Yes. monday.com's status covers its platform, which its products such as monday CRM and monday dev run on."
+    }
+  ],
+  "smartsheet": [
+    {
+      "q": "Will Smartsheet alerts and approvals still go out?",
+      "a": "Automated alerts, reminders and approval requests can be delayed during an incident. Follow up on time sensitive approvals manually if needed."
+    },
+    {
+      "q": "Who should we contact if Smartsheet is down during a deadline?",
+      "a": "Smartsheet support and your account team can confirm impact and timing. Meanwhile, export critical sheets ahead of key deadlines so work can continue offline."
+    }
+  ],
+  "salesforce": [
+    {
+      "q": "How do I know if my Salesforce org is affected?",
+      "a": "Salesforce incidents usually affect specific instances, which are groups of servers that host customer orgs. Your Salesforce admin can find your instance name under Company Information in Setup and compare it with the incident details above."
+    },
+    {
+      "q": "Does this include Slack, Tableau and MuleSoft?",
+      "a": "No. Slack has its own page here, and Tableau and MuleSoft share a separate tile. This page covers Salesforce's core clouds, such as Sales Cloud and Service Cloud."
+    }
+  ],
+  "tableau-mulesoft": [
+    {
+      "q": "Why are Tableau and MuleSoft tracked together?",
+      "a": "Both are Salesforce companies that report incidents through Salesforce's status system. We read that data and show only incidents tagged to Tableau or MuleSoft services."
+    },
+    {
+      "q": "Does this cover Tableau Server on our own infrastructure?",
+      "a": "No. This covers Salesforce hosted services such as Tableau Cloud and MuleSoft Anypoint Platform. Self hosted Tableau Server is monitored by your own IT team."
+    }
+  ],
+  "hubspot": [
+    {
+      "q": "Will marketing emails scheduled during an outage still send?",
+      "a": "Scheduled emails, workflows and form submissions can be delayed during an incident. Check send reports and form data once HubSpot recovers."
+    },
+    {
+      "q": "Are website forms affected?",
+      "a": "HubSpot forms embedded on your website may fail to load or submit during an outage, which can cost leads. Consider a backup contact option on key pages."
+    }
+  ],
+  "zendesk": [
+    {
+      "q": "Can customers still reach support during a Zendesk outage?",
+      "a": "Help centers, chat and ticket submission may fail. Post an alternate contact method, such as email or phone, on your website until Zendesk recovers."
+    },
+    {
+      "q": "How do I know if our Zendesk account is affected?",
+      "a": "Zendesk incidents often affect specific pods, which are groups of accounts. Your Zendesk admin can see which pod your account uses and compare it with Zendesk's incident details."
+    }
+  ],
+  "quickbooks": [
+    {
+      "q": "Will bank feeds and payroll still run during an outage?",
+      "a": "Bank feeds, invoicing and payroll processing can be delayed during an incident. Check payroll deadlines carefully and contact Intuit if a run is at risk."
+    },
+    {
+      "q": "Does this cover QuickBooks Desktop?",
+      "a": "This tracks QuickBooks Online and its connected services. QuickBooks Desktop runs on your own computer, though its online features can be affected."
+    }
+  ],
+  "twilio": [
+    {
+      "q": "Why might login codes stop arriving?",
+      "a": "Many companies send sign in codes and alerts by text through Twilio. When Twilio's messaging is degraded, those codes can be delayed, so users may be unable to log in to other apps."
+    },
+    {
+      "q": "Do Twilio incidents affect every country?",
+      "a": "Often not. Twilio frequently reports delivery problems with specific carriers or countries. Read the incident details on this page for the affected regions."
+    }
+  ],
+  "okta": [
+    {
+      "q": "How do I know if our Okta organization is affected?",
+      "a": "Okta incidents often affect specific cells, which are groups of customer organizations. Your Okta admin or Okta support can confirm which cell your organization is in, so you can compare it with the incident details above."
+    },
+    {
+      "q": "What should we do if Okta sign in fails?",
+      "a": "Employees may be locked out of every app behind Okta. Make sure IT has a documented break glass account for critical systems, and share updates through a channel that does not require Okta sign in."
+    }
+  ],
+  "auth0": [
+    {
+      "q": "What is the difference between Auth0 and Okta?",
+      "a": "Both are owned by Okta. Auth0 is mainly used to add sign in to a company's own customer facing apps, while Okta is mainly used for employee sign in to work apps."
+    },
+    {
+      "q": "How do I know if our Auth0 tenant is affected?",
+      "a": "Auth0 reports status by region, such as US 1 or EU 1. Your developers can see which region your tenant is in and compare it with the incident details above."
+    }
+  ],
+  "duo": [
+    {
+      "q": "Can employees still sign in if Duo is down?",
+      "a": "It depends on how your company configured Duo. Some setups block sign in when Duo cannot be reached and others allow it, so ask IT which applies to you."
+    },
+    {
+      "q": "Is Duo part of Cisco?",
+      "a": "Yes. Duo Security is owned by Cisco, but it reports its status on its own page."
+    }
+  ],
+  "zscaler": [
+    {
+      "q": "Which Zscaler cloud does my company use?",
+      "a": "Zscaler runs several separate clouds, such as zscaler.net and zscalertwo.net. Your IT team can tell you which one your company uses, and the details on this page name any affected clouds."
+    },
+    {
+      "q": "What happens to internet access if Zscaler has a problem?",
+      "a": "Employees whose traffic runs through Zscaler may see slow or blocked access to websites and internal apps. IT can usually see the impact in the Zscaler admin portal."
+    }
+  ],
+  "palo-alto-networks": [
+    {
+      "q": "Which Palo Alto Networks services does this cover?",
+      "a": "This tracks Palo Alto Networks cloud services, such as Prisma Access and Cortex. Firewalls running in your own data centers keep working independently, though cloud managed features can be affected."
+    },
+    {
+      "q": "What does degraded service mean here?",
+      "a": "Palo Alto Networks often reports issues limited to specific regions or features. Read the incident details on this page to see whether your region is involved."
+    }
+  ],
+  "github": [
+    {
+      "q": "Which parts of GitHub can fail separately?",
+      "a": "GitHub reports Git operations, pull requests, Actions, Packages, Pages, Codespaces and Copilot separately. A problem with Actions can stop builds while code browsing still works."
+    },
+    {
+      "q": "Can developers keep working during a GitHub outage?",
+      "a": "Yes. Developers can keep committing locally. Pushing, reviews and automated builds wait until GitHub recovers."
+    }
+  ],
+  "gitlab": [
+    {
+      "q": "Does this cover our self managed GitLab?",
+      "a": "No. This tracks GitLab.com, the version GitLab hosts. Self managed GitLab on your own servers is monitored by your IT team."
+    },
+    {
+      "q": "Will CI/CD pipelines fail?",
+      "a": "If GitLab.com or its shared runners are affected, pipelines can fail or queue. Pipelines on your own runners may still run once they can reach GitLab."
+    }
+  ],
+  "azure-devops": [
+    {
+      "q": "Which parts of Azure DevOps can be affected?",
+      "a": "Azure DevOps reports status for Boards, Repos, Pipelines, Test Plans and Artifacts by geography. An issue in one region does not always affect others."
+    },
+    {
+      "q": "Is this the same as GitHub?",
+      "a": "No. Both are owned by Microsoft, but they are separate services with separate status. GitHub has its own page on this tracker."
+    }
+  ],
+  "npm": [
+    {
+      "q": "Why do so many software builds fail when npm is down?",
+      "a": "Most JavaScript projects, including those built with React, download packages from the npm registry during builds. When npm has trouble, builds and deployments can fail across many companies at once."
+    },
+    {
+      "q": "How can teams reduce the impact?",
+      "a": "Companies can cache packages with an internal registry or proxy so builds keep working during an npm outage."
+    }
+  ],
+  "vercel": [
+    {
+      "q": "Does a Vercel incident mean our website is down?",
+      "a": "Not always. Some incidents only affect new deployments or the dashboard, while sites that are already live keep serving visitors. Read the incident details on this page."
+    },
+    {
+      "q": "Is Vercel related to Next.js?",
+      "a": "Yes. Vercel created and maintains Next.js, a popular React framework, though Next.js sites can be hosted anywhere."
+    }
+  ],
+  "netlify": [
+    {
+      "q": "Does a Netlify incident mean our website is down?",
+      "a": "Not always. Some incidents only affect builds or the dashboard, while published sites keep serving visitors. Read the incident details on this page."
+    },
+    {
+      "q": "Are Netlify forms and functions affected?",
+      "a": "They can be. Forms, serverless functions and other add on features can fail even when static pages still load."
+    }
+  ],
+  "docker-hub": [
+    {
+      "q": "Why do deployments fail when Docker Hub is down?",
+      "a": "Many build and deployment pipelines download container images from Docker Hub. If it cannot be reached, new deployments and scaling events can fail."
+    },
+    {
+      "q": "How can teams reduce the impact?",
+      "a": "Mirroring frequently used images into a private registry, such as those offered by AWS, Azure or Google Cloud, lets deployments keep working during a Docker Hub outage."
+    }
+  ],
+  "apple-developer": [
+    {
+      "q": "Does this affect our iPhone app's users?",
+      "a": "Most issues here affect app teams, such as signing, notarization or App Store submission. Push notifications (APNS) are the main exception, because a problem there can delay notifications to users."
+    },
+    {
+      "q": "Is this the same as Apple's consumer status?",
+      "a": "No. Apple publishes a separate system status page for consumer services such as iCloud and Apple Music."
+    }
+  ],
+  "pagerduty": [
+    {
+      "q": "Why does a PagerDuty outage matter so much?",
+      "a": "PagerDuty notifies on call engineers about problems. If it is down, alerts about other outages may not reach anyone, so teams should have a backup way to reach on call staff."
+    },
+    {
+      "q": "What should on call teams do during a PagerDuty incident?",
+      "a": "Watch monitoring dashboards directly and use a backup channel, such as a phone tree or team chat, until PagerDuty confirms alerts are flowing again."
+    }
+  ],
+  "snowflake": [
+    {
+      "q": "How do I know if our Snowflake account is affected?",
+      "a": "Snowflake reports issues by cloud provider and region, such as AWS US East. Your data team can find your account's region and compare it with the incident details above."
+    },
+    {
+      "q": "What business impact should we expect?",
+      "a": "Dashboards, reports and data pipelines that query Snowflake may fail or show stale data until service returns."
+    }
+  ],
+  "databricks": [
+    {
+      "q": "Does this cover Databricks on Azure and Google Cloud?",
+      "a": "This page tracks Databricks on AWS. Databricks publishes separate status pages for Azure Databricks and Databricks on Google Cloud."
+    },
+    {
+      "q": "Will scheduled jobs rerun after an outage?",
+      "a": "Not automatically in every case. Check job run history once Databricks recovers and rerun anything that failed."
+    }
+  ],
+  "mongodb-cloud": [
+    {
+      "q": "How do I know if our MongoDB Atlas cluster is affected?",
+      "a": "MongoDB reports issues by cloud provider and region. Your developers can find your cluster's region in Atlas and compare it with the incident details above."
+    },
+    {
+      "q": "Will our applications go down?",
+      "a": "Applications that store data in an affected Atlas cluster may slow down or fail for customers until service returns."
+    }
+  ],
+  "elastic-cloud": [
+    {
+      "q": "How do I know if our Elastic deployment is affected?",
+      "a": "Elastic reports issues by cloud provider and region. Your team can find each deployment's region in the Elastic Cloud console and compare it with the incident details above."
+    },
+    {
+      "q": "Why is an Elastic outage risky during other incidents?",
+      "a": "Many teams use Elastic for logs, search and monitoring. If it is down, they lose visibility exactly when they need it to diagnose other problems."
+    }
+  ],
+  "confluent-cloud": [
+    {
+      "q": "What is Confluent Cloud used for?",
+      "a": "Confluent Cloud is a managed version of Apache Kafka, used to stream data between systems in real time, such as orders, payments and alerts."
+    },
+    {
+      "q": "Will data be lost during an outage?",
+      "a": "Usually systems can catch up once streaming resumes, but delays can cause stale data downstream. Check with your data team whether any critical flows need replay."
+    }
+  ],
+  "datadog": [
+    {
+      "q": "Which Datadog region does this cover?",
+      "a": "This tracks Datadog's US1 region, the most common one. Datadog runs other regions, such as US3, US5 and EU, with separate status pages."
+    },
+    {
+      "q": "Why is a Datadog outage risky?",
+      "a": "Engineering teams use Datadog for monitoring and alerts. If it is degraded, alerts about other problems may be delayed, so watch critical systems directly."
+    }
+  ],
+  "new-relic": [
+    {
+      "q": "Which New Relic region does this cover?",
+      "a": "New Relic's status covers its US and EU data centers. The incident details on this page name the affected region."
+    },
+    {
+      "q": "Why is a New Relic outage risky?",
+      "a": "Teams use New Relic to watch application performance and send alerts. If it is degraded, other problems can go unnoticed for longer."
+    }
+  ],
+  "splunk-cloud": [
+    {
+      "q": "Does this cover all of Splunk?",
+      "a": "This tracks Splunk Cloud Platform. Splunk Observability Cloud and Splunk On Call report their status separately, and self hosted Splunk Enterprise is monitored by your own IT team."
+    },
+    {
+      "q": "What happens to incoming data during an outage?",
+      "a": "Data forwarders typically queue data and send it once Splunk Cloud recovers, but searches, dashboards and alerts may be unavailable or delayed meanwhile."
+    }
+  ],
+  "openai": [
+    {
+      "q": "Does this cover ChatGPT and the API?",
+      "a": "Yes. OpenAI's status covers ChatGPT, the API used by other products, and services such as Sora. Open the incident details to see which is affected."
+    },
+    {
+      "q": "Why might other AI tools fail when OpenAI is down?",
+      "a": "Many software products use OpenAI's models behind the scenes. When the API has trouble, AI features in those tools can fail too."
+    }
+  ],
+  "anthropic-claude": [
+    {
+      "q": "Does this cover Claude and the API?",
+      "a": "Yes. Anthropic's status covers the Claude apps, Claude Code and the Claude API used by other products. Open the incident details to see which is affected."
+    },
+    {
+      "q": "Why might other AI tools fail when Claude is down?",
+      "a": "Many software products use Claude models behind the scenes. When the API has trouble, AI features in those tools can fail too."
+    }
+  ],
+  "uipath": [
+    {
+      "q": "What happens to scheduled robots during an outage?",
+      "a": "Unattended robots managed from UiPath Automation Cloud may fail to start or report back. Check job history once service recovers and rerun failed processes."
+    },
+    {
+      "q": "Does this cover UiPath on our own servers?",
+      "a": "No. This tracks UiPath Automation Cloud. Self hosted UiPath Orchestrator is monitored by your own IT team."
+    }
+  ]
+}

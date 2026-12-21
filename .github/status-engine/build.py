@@ -47,6 +47,7 @@ INDICATOR_MAP = {"none": "ok", "minor": "degraded", "major": "outage",
                  "critical": "outage", "maintenance": "maintenance"}
 
 e = html.escape
+FAQS = {}
 
 
 def owns(name):
@@ -784,6 +785,7 @@ def build_detail(cfg, service, services, results, state):
         + '</div>' for i in res["incidents"])
 
     note_html = f'<p style="margin:12px 0 0;font-size:14px">{e(service["note"])}</p>' if service.get("note") else ""
+    vendor_faq = "".join(f"<h3>{e(x['q'])}</h3>\n      <p>{e(x['a'])}</p>\n      " for x in FAQS.get(slug, []))
 
     related = [x for x in services if x.get("feed") and x["category"] == service["category"] and x["slug"] != slug]
     related_html = ""
@@ -836,6 +838,7 @@ def build_detail(cfg, service, services, results, state):
       <h2>Common questions</h2>
       <h3>Is {e(name)} down right now?</h3>
       <p>{faq_now}</p>
+      {vendor_faq}
       <h3>Is this {e(owns(vendor))} official page?</h3>
       <p>No. North Velocity Group is independent and reads {e(owns(vendor))} public status feed. Always confirm with the vendor before acting.</p>
       <h3>Why might {e(name)} fail for me when the status is green?</h3>
@@ -864,6 +867,12 @@ def main():
 
     with open(os.path.join(ENGINE_DIR, "services.json"), encoding="utf-8") as f:
         cfg = json.load(f)
+    global FAQS
+    try:
+        with open(os.path.join(ENGINE_DIR, "faqs.json"), encoding="utf-8") as f:
+            FAQS = json.load(f)
+    except FileNotFoundError:
+        FAQS = {}
     services = cfg["services"]
 
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
