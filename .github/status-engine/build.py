@@ -61,9 +61,9 @@ HEADERS = {"User-Agent": "NorthVelocityGroup-StatusEngine/1.0 (+https://northvel
            "Accept": "application/json, application/xml, text/xml, */*"}
 
 
-def get_bytes(url):
+def get_bytes(url, timeout=20):
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=20) as resp:
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
 
 
@@ -105,7 +105,12 @@ def fetch_raw(service, sample_dir):
         with open(os.path.join(sample_dir, service["slug"] + ".raw"), "rb") as f:
             return f.read()
     url = service["feed"].replace("{today}", datetime.now(timezone.utc).strftime("%Y-%m-%d"))
-    return get_bytes(url)
+    try:
+        return get_bytes(url, service.get("timeout", 20))
+    except (urllib.error.URLError, TimeoutError) as err:
+        if isinstance(err, urllib.error.HTTPError):
+            raise
+        return get_bytes(url, service.get("timeout", 20))  # one retry for a slow feed
 
 
 def read_status(summary):
