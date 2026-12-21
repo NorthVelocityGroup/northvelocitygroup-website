@@ -21,9 +21,11 @@ import html
 import json
 import os
 import sys
+import re
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 ENGINE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -53,27 +55,54 @@ def owns(name):
 
 # ---------------------------------------------------------------- data
 
-def fetch_summary(service, sample_dir):
-    """Return the vendor's Statuspage summary JSON, or None if unreadable."""
+HEADERS = {"User-Agent": "NorthVelocityGroup-StatusEngine/1.0 (+https://northvelocitygroup.com/status/)",
+           "Accept": "application/json, application/xml, text/xml, */*"}
+
+
+def get_bytes(url):
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return resp.read()
+
+
+def as_text(raw):
+    """Decode a feed. AWS sometimes serves UTF-16, everyone else UTF-8."""
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return raw.decode("utf-16")
     try:
-        if sample_dir:
-            with open(os.path.join(sample_dir, service["slug"] + ".json"), encoding="utf-8") as f:
-                return json.load(f)
-        headers = {"User-Agent": "NorthVelocityGroup-StatusEngine/1.0 (+https://northvelocitygroup.com/status/)",
-                   "Accept": "application/json"}
-        base = service["feed"].rstrip("/") + "/api/v2/"
-        # summary.json includes incidents; a few vendors only offer status.json.
-        for name in ("summary.json", "status.json"):
-            try:
-                req = urllib.request.Request(base + name, headers=headers)
-                with urllib.request.urlopen(req, timeout=20) as resp:
-                    return json.loads(resp.read().decode("utf-8"))
-            except urllib.error.HTTPError as err:
-                if err.code != 404 or name == "status.json":
-                    raise
-    except Exception as exc:  # one bad feed must never break the whole run
-        print(f"warning: could not read {service['name']}: {exc}", file=sys.stderr)
-        return None
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return raw.decode("utf-16")
+
+
+def plain(text, limit=500):
+    """Strip HTML and trim a vendor message for display."""
+    text = re.sub(r"<[^>]+>", " ", html.unescape(text or ""))
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) > limit:
+        text = text[: limit - 3].rsplit(" ", 1)[0] + "..."
+    return text
+
+
+def fetch_summary(service, sample_dir):
+    """Statuspage style feed: summary.json, or status.json where that is all a vendor offers."""
+    if sample_dir:
+        with open(os.path.join(sample_dir, service["slug"] + ".json"), encoding="utf-8") as f:
+            return json.load(f)
+    base = service["feed"].rstrip("/") + "/api/v2/"
+    for name in ("summary.json", "status.json"):
+        try:
+            return json.loads(as_text(get_bytes(base + name)))
+        except urllib.error.HTTPError as err:
+            if err.code != 404 or name == "status.json":
+                raise
+
+
+def fetch_raw(service, sample_dir):
+    if sample_dir:
+        with open(os.path.join(sample_dir, service["slug"] + ".raw"), "rb") as f:
+            return f.read()
+    return get_bytes(service["feed"])
 
 
 def read_status(summary):
@@ -97,6 +126,141 @@ def read_status(summary):
             "link": inc.get("shortlink") or "",
         })
     return key, incidents
+
+
+# ---- one reader per feed format; each returns (status key, open incidents)
+
+def read_aws(raw, service):
+    events = json.loads(as_text(raw) or "[]")
+    incidents, disrupted, degraded = [], set(), False
+    for ev in events:
+        level = str(ev.get("status", "0"))
+        if level == "0":
+            continue
+        log = ev.get("event_log") or []
+        last = log[-1] if log else {}
+        if level == "3":
+            disrupted.add(ev.get("region_name") or ev.get("service"))
+        if level in ("2", "3"):
+            degraded = True
+        incidents.append({
+            "name": f"{ev.get('service_name', 'AWS')} ({ev.get('region_name', 'global')}): {ev.get('summary', 'Service event')}",
+            "stage": plain(last.get("summary") or "", 80),
+            "body": plain(last.get("message") or ""),
+            "link": service["official"],
+        })
+    if len(disrupted) >= 3:
+        return "outage", incidents
+    return ("degraded" if degraded else "ok"), incidents
+
+
+def read_google(raw, service):
+    base = service["official"].split("?")[0].rstrip("/") + "/"
+    incidents, key = [], "ok"
+    for inc in json.loads(as_text(raw)):
+        if inc.get("end"):
+            continue
+        sev = (inc.get("severity") or "").lower()
+        key = "outage" if sev == "high" else ("degraded" if key != "outage" else key)
+        mru = inc.get("most_recent_update") or {}
+        incidents.append({
+            "name": inc.get("external_desc") or "Incident",
+            "stage": (mru.get("status") or "").replace("_", " ").lower(),
+            "body": plain(mru.get("text") or ""),
+            "link": base + inc["uri"] if inc.get("uri") else service["official"],
+        })
+    return key, incidents
+
+
+def read_rss(raw, service):
+    """Azure (RSS): every item in the feed is an active, widespread issue."""
+    root = ET.fromstring(as_text(raw))
+    incidents = [{
+        "name": plain(item.findtext("title") or "Azure incident", 200),
+        "stage": "",
+        "body": plain(item.findtext("description") or ""),
+        "link": item.findtext("link") or service["official"],
+    } for item in root.iter("item")]
+    return ("degraded" if incidents else "ok"), incidents
+
+
+def read_m365(raw, service):
+    post = json.loads(as_text(raw))
+    if (post.get("Status") or "").lower() in ("available", "operational", ""):
+        return "ok", []
+    return "degraded", [{"name": plain(post.get("Title") or "Microsoft 365 service issue", 200),
+                         "stage": plain(post.get("Status"), 60), "body": plain(post.get("Message")),
+                         "link": service["official"]}]
+
+
+def read_okta(raw, service):
+    """Okta (Atom): entries not marked Resolved and updated in the last week are open."""
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    root = ET.fromstring(as_text(raw))
+    cutoff = datetime.now(timezone.utc) - timedelta(days=7)
+    incidents = []
+    for entry in root.findall("a:entry", ns):
+        title = entry.findtext("a:title", "", ns)
+        updated = entry.findtext("a:updated", "", ns)
+        try:
+            when = datetime.fromisoformat(updated.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if title.lower().startswith("resolved") or when < cutoff:
+            continue
+        link = entry.find("a:link", ns)
+        incidents.append({"name": title, "stage": "",
+                          "body": plain(entry.findtext("a:content", "", ns) or entry.findtext("a:summary", "", ns)),
+                          "link": link.get("href") if link is not None else service["official"]})
+    return ("degraded" if incidents else "ok"), incidents
+
+
+def read_salesforce(raw, service):
+    incidents, key = [], "ok"
+    for inc in json.loads(as_text(raw)):
+        key = "outage" if inc.get("affectsAll") else ("degraded" if key != "outage" else key)
+        events = sorted(inc.get("IncidentEvents") or [], key=lambda ev: ev.get("createdAt") or "")
+        where = inc.get("instanceKeys") or inc.get("serviceKeys") or []
+        scope = ", ".join(where[:6]) + (" and others" if len(where) > 6 else "")
+        incidents.append({
+            "name": f"Incident affecting {scope}" if scope else "Salesforce incident",
+            "stage": "",
+            "body": plain(events[-1].get("message") if events else ""),
+            "link": f"https://status.salesforce.com/incidents/{inc['id']}" if inc.get("id") else service["official"],
+        })
+    return key, incidents
+
+
+def read_slack(raw, service):
+    data = json.loads(as_text(raw))
+    incidents, key = [], "ok"
+    for inc in data.get("active_incidents") or []:
+        kind = (inc.get("type") or "").lower()
+        if kind == "outage":
+            key = "outage"
+        elif kind == "incident" and key != "outage":
+            key = "degraded"
+        notes = inc.get("notes") or []
+        incidents.append({"name": inc.get("title") or "Slack incident", "stage": kind,
+                          "body": plain(notes[-1].get("body") if notes else ""),
+                          "link": inc.get("url") or service["official"]})
+    return key, incidents
+
+
+READERS = {"aws": read_aws, "google": read_google, "rss": read_rss, "m365": read_m365,
+           "okta": read_okta, "salesforce": read_salesforce, "slack": read_slack}
+
+
+def check_service(service, sample_dir):
+    """Return (status key, incidents). Any failure is shown as unknown, never as a guess."""
+    reader = service.get("reader", "statuspage")
+    try:
+        if reader == "statuspage":
+            return read_status(fetch_summary(service, sample_dir))
+        return READERS[reader](fetch_raw(service, sample_dir), service)
+    except Exception as exc:  # one bad feed must never break the whole run
+        print(f"warning: could not read {service['name']}: {exc}", file=sys.stderr)
+        return "unknown", []
 
 
 def load_state():
@@ -359,6 +523,8 @@ def build_detail(cfg, service, services, results, state):
         + (f'<p style="margin:10px 0 0;font-size:14px"><a class="st-link" href="{e(i["link"])}" target="_blank" rel="noopener">Read the full update from {e(vendor)}</a></p>' if i["link"] else "")
         + '</div>' for i in res["incidents"])
 
+    note_html = f'<p style="margin:12px 0 0;font-size:14px">{e(service["note"])}</p>' if service.get("note") else ""
+
     related = [x for x in services if x.get("feed") and x["category"] == service["category"] and x["slug"] != slug]
     related_html = ""
     if related:
@@ -392,6 +558,7 @@ def build_detail(cfg, service, services, results, state):
     <dt>Checked</dt><dd>Every {settings['check_interval_minutes']} minutes</dd>
   </dl>
 </section>
+{note_html}
 {incidents}
 
 <div class="st-cols">
@@ -446,7 +613,7 @@ def main():
     for s in services:
         if not s.get("feed"):
             continue
-        key, incidents = read_status(fetch_summary(s, args.sample))
+        key, incidents = check_service(s, args.sample)
         results[s["slug"]] = {"key": key, "incidents": incidents}
         prev = old_state.get(s["slug"], {})
         since = prev.get("since") if prev.get("status") == key else now
