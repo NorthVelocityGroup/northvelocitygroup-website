@@ -642,6 +642,9 @@ STYLE = """<style>
 .st-tile{ display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--navy-raised); border:1px solid var(--line-soft); border-radius:6px; padding:14px 18px; color:var(--stone); }
 .st-tile:hover{ border-color:var(--gold); }
 .st-tile.is-soon{ background:transparent; color:var(--silver); }
+.st-tile.has-note{ flex-direction:column; align-items:stretch; gap:6px; }
+.st-tile-top{ display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.st-tile-note{ font-size:12px; line-height:1.4; color:var(--gold-light); }
 .st-tile.is-warn{ border-color:rgba(232,176,75,.45); } .st-tile.is-bad{ border-color:rgba(242,120,92,.45); }
 .st-state{ display:flex; align-items:center; gap:8px; font-size:13px; white-space:nowrap; }
 .st-card{ margin-top:32px; background:var(--navy-raised); border:1px solid var(--line); border-radius:6px; padding:32px; display:flex; flex-wrap:wrap; gap:24px 32px; align-items:center; justify-content:space-between; }
@@ -735,6 +738,10 @@ def build_overview(cfg, services, results, state):
                 key = results[s["slug"]]["key"]
                 css = STATUS[key]["css"]
                 tiles.append(f'<a class="st-tile is-{css}" href="/status/{s["slug"]}.html">{e(s["name"])}{state_html(key)}</a>')
+            elif s.get("tile_note"):
+                tiles.append(f'<a class="st-tile is-soon has-note" href="{e(s["official"])}" target="_blank" rel="noopener">'
+                             f'<span class="st-tile-top">{e(s["name"])}<span class="st-state txt-soon"><span class="mark soon" aria-hidden="true"></span>Vendor page</span></span>'
+                             f'<span class="st-tile-note">{e(s["tile_note"])}</span></a>')
             else:
                 tiles.append(f'<a class="st-tile is-soon" href="{e(s["official"])}" target="_blank" rel="noopener" '
                              f'title="Opens the vendor\'s own status page">{e(s["name"])}'
