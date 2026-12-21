@@ -740,7 +740,7 @@ def build_overview(cfg, services, results, state):
                 tiles.append(f'<a class="st-tile is-{css}" href="/status/{s["slug"]}.html">{e(s["name"])}{state_html(key)}</a>')
             elif s.get("tile_note"):
                 tiles.append(f'<a class="st-tile is-soon has-note" href="{e(s["official"])}" target="_blank" rel="noopener">'
-                             f'<span class="st-tile-top">{e(s["name"])}<span class="st-state txt-soon"><span class="mark soon" aria-hidden="true"></span>Vendor page</span></span>'
+                             f'<span class="st-tile-top">{e(s["name"])}<span class="st-state txt-soon"><span class="mark soon" aria-hidden="true"></span>{e(s.get("tile_label", "Vendor page"))}</span></span>'
                              f'<span class="st-tile-note">{e(s["tile_note"])}</span></a>')
             else:
                 tiles.append(f'<a class="st-tile is-soon" href="{e(s["official"])}" target="_blank" rel="noopener" '
