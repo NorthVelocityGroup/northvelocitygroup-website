@@ -21,6 +21,7 @@ import html
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
@@ -58,12 +59,18 @@ def fetch_summary(service, sample_dir):
         if sample_dir:
             with open(os.path.join(sample_dir, service["slug"] + ".json"), encoding="utf-8") as f:
                 return json.load(f)
-        url = service["feed"].rstrip("/") + "/api/v2/summary.json"
-        req = urllib.request.Request(url, headers={
-            "User-Agent": "NorthVelocityGroup-StatusEngine/1.0 (+https://northvelocitygroup.com/status/)",
-            "Accept": "application/json"})
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+        headers = {"User-Agent": "NorthVelocityGroup-StatusEngine/1.0 (+https://northvelocitygroup.com/status/)",
+                   "Accept": "application/json"}
+        base = service["feed"].rstrip("/") + "/api/v2/"
+        # summary.json includes incidents; a few vendors only offer status.json.
+        for name in ("summary.json", "status.json"):
+            try:
+                req = urllib.request.Request(base + name, headers=headers)
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    return json.loads(resp.read().decode("utf-8"))
+            except urllib.error.HTTPError as err:
+                if err.code != 404 or name == "status.json":
+                    raise
     except Exception as exc:  # one bad feed must never break the whole run
         print(f"warning: could not read {service['name']}: {exc}", file=sys.stderr)
         return None
