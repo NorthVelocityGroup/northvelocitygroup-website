@@ -496,13 +496,116 @@ def read_fastly(raw, service):
         key = "degraded"
     return key, [inc(plain(title.group(1)) if title else "Fastly status update", stage=state.replace("_", " "), link=service["official"])]
 
+def read_zoho(raw, service):
+    """Zoho (StatusIQ RSS): one item per component, titled "Component - Status"; keep each component's latest."""
+    root = ET.fromstring(as_text(raw))
+    latest = {}
+    for item in root.iter("item"):
+        title = item.findtext("title") or ""
+        if " - " not in title:
+            continue
+        comp, state = title.rsplit(" - ", 1)
+        try:
+            when = email.utils.parsedate_to_datetime(item.findtext("pubDate") or "")
+        except (TypeError, ValueError):
+            when = None
+        prev = latest.get(comp)
+        if prev is None or (when and prev[0] and when > prev[0]):
+            latest[comp] = (when, state.strip(), item.findtext("link") or service["official"])
+    key, incidents = "ok", []
+    for comp, (_, state, link) in sorted(latest.items()):
+        low = state.lower()
+        if "operational" in low:
+            continue
+        if "maint" in low:
+            k = "maintenance"
+        elif "partial" in low or "degrad" in low or "minor" in low or "trouble" in low:
+            k = "degraded"
+        elif "down" in low or "major" in low or "critical" in low or "outage" in low:
+            k = "outage"
+        else:
+            k = "degraded"
+        key = worst(key, k)
+        incidents.append(inc(comp, f"{comp} is reported as {state}.", state, link))
+    return key, incidents
+
+
+def read_hetzner(raw, service):
+    """Hetzner (Atom): an entry is open while its latest update is not resolved and was in the last two weeks."""
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    xh = "{http://www.w3.org/1999/xhtml}"
+    root = ET.fromstring(as_text(raw))
+    now = datetime.now(timezone.utc)
+    key, incidents = "ok", []
+    for entry in root.findall("a:entry", ns):
+        title = entry.findtext("a:title", "", ns)
+        content = entry.find("a:content", ns)
+        text = " ".join("".join(content.itertext()).split()) if content is not None else ""
+        stages = [x.text or "" for x in content.iter(xh + "strong")] if content is not None else []
+        stamps = [entry.findtext("a:updated", "", ns)] + ([x.text or "" for x in content.iter(xh + "small")] if content is not None else [])
+        m = re.search(r"Start: (\S+)", text)
+        if m:
+            stamps.append(m.group(1))
+        times = []
+        for t in stamps:
+            try:
+                times.append(datetime.fromisoformat(t.strip().replace("Z", "+00:00")))
+            except ValueError:
+                pass
+        if not times or max(times) < now - timedelta(days=14):
+            continue
+        stage = stages[-1].replace("_", " ").strip() if stages else ""
+        if stage.lower() in ("resolved", "completed", "done", "finished", "closed"):
+            continue
+        if not stages and m:
+            try:
+                if datetime.fromisoformat(m.group(1).replace("Z", "+00:00")) < now - timedelta(days=3):
+                    continue
+            except ValueError:
+                continue
+        category = (entry.find("a:category", ns).get("term") if entry.find("a:category", ns) is not None else "")
+        k = "maintenance" if "maint" in (title + " " + category + " " + stage).lower() or stage.lower() == "planned" else "degraded"
+        key = worst(key, k)
+        link = entry.find("a:link", ns)
+        paras = [" ".join("".join(x.itertext()).split()) for x in content.iter(xh + "p")] if content is not None else []
+        paras = [x for x in paras if x and not x.startswith("Start:")]
+        incidents.append(inc(title, paras[-1] if paras else "", stage, link.get("href") if link is not None else service["official"]))
+    return key, incidents
+
+
+def read_odoo(raw, service):
+    """Odoo (RSS): each item is an update titled "[Stage] Name"; an event is open until its latest update says Completed or Resolved."""
+    root = ET.fromstring(as_text(raw))
+    events = {}
+    for item in root.iter("item"):
+        title = item.findtext("title") or ""
+        link = item.findtext("link") or ""
+        try:
+            when = email.utils.parsedate_to_datetime(item.findtext("pubDate") or "")
+        except (TypeError, ValueError):
+            continue
+        if link not in events or when > events[link][0]:
+            events[link] = (when, title, item.findtext("description") or "")
+    key, incidents = "ok", []
+    for link, (_, title, desc) in events.items():
+        m = re.match(r"\[([^\]]+)\]\s*(.*)", title)
+        stage, name = (m.group(1), m.group(2)) if m else ("", title)
+        if stage.lower() in ("completed", "resolved"):
+            continue
+        k = "maintenance" if "maint" in link.lower() else "degraded"
+        key = worst(key, k)
+        incidents.append(inc(name, desc, stage, link or service["official"]))
+    return key, incidents
+
+
 READERS = {"aws": read_aws, "google": read_google, "rss": read_rss, "m365": read_m365,
            "okta": read_okta, "salesforce": read_salesforce, "slack": read_slack,
            "statusio": read_statusio, "heroku": read_heroku, "azure_devops": read_azure_devops,
            "apple": read_apple, "datadog": read_datadog, "zendesk": read_zendesk, "auth0": read_auth0,
            "pagerduty": read_pagerduty, "docusign": read_docusign, "zscaler": read_zscaler,
            "webex": read_webex, "ringcentral": read_ringcentral, "sap": read_sap, "adobe": read_adobe,
-           "ibm": read_ibm, "fastly": read_fastly}
+           "ibm": read_ibm, "fastly": read_fastly,
+           "zoho": read_zoho, "hetzner": read_hetzner, "odoo": read_odoo}
 
 
 def check_service(service, sample_dir):
@@ -511,6 +614,18 @@ def check_service(service, sample_dir):
     try:
         if reader == "statuspage":
             return read_status(fetch_summary(service, sample_dir))
+        if reader == "statuspage_multi":
+            # One vendor, several Statuspage sites (OVHcloud): worst status wins, incidents combined.
+            if sample_dir:
+                return read_status(fetch_summary(service, sample_dir))
+            key, incidents = "ok", []
+            for feed in service["feeds"]:
+                k, found = read_status(fetch_summary(dict(service, feed=feed), None))
+                if k == "unknown":
+                    raise ValueError(f"no status from {feed}")
+                key = worst(key, k)
+                incidents += found
+            return key, incidents
         return READERS[reader](fetch_raw(service, sample_dir), service)
     except Exception as exc:  # one bad feed must never break the whole run
         print(f"warning: could not read {service['name']}: {exc}", file=sys.stderr)

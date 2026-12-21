@@ -648,5 +648,105 @@
       "q": "Does this cover UiPath on our own servers?",
       "a": "No. This tracks UiPath Automation Cloud. Self hosted UiPath Orchestrator is monitored by your own IT team."
     }
+  ],
+  "ovhcloud": [
+    {
+      "q": "Why does this page combine several OVHcloud status pages?",
+      "a": "OVHcloud publishes separate status pages for Public Cloud, Web Cloud (hosting, domains and email) and Bare Metal servers. This tracker checks all three and shows the most serious current issue, so one tile covers the whole platform."
+    },
+    {
+      "q": "How do I know if my OVHcloud data center is affected?",
+      "a": "OVHcloud lists issues by data center location, such as Roubaix, Gravelines, Strasbourg or Beauharnois. Open the incident on OVHcloud's status site to see which locations are named, and compare that with where your servers run."
+    }
+  ],
+  "hetzner": [
+    {
+      "q": "Does a Hetzner incident affect both cloud and dedicated servers?",
+      "a": "Not always. Hetzner posts incidents by area, such as Cloud, dedicated servers, vSwitch or a specific data center. Check the incident title and area to see whether it touches the products you use."
+    },
+    {
+      "q": "Where can I see issues for my own Hetzner servers?",
+      "a": "The public status page covers broad events. Hetzner Console and Robot show details for your own servers, and you can subscribe to updates on the status site."
+    }
+  ],
+  "canva": [
+    {
+      "q": "Can I still work on designs during a Canva outage?",
+      "a": "It depends on which part is down. Canva reports editing, downloading, sharing and logging in separately. If only downloads or printing are affected, you can usually keep designing and export later."
+    },
+    {
+      "q": "Will I lose work if Canva goes down while I am editing?",
+      "a": "Canva saves designs as you work, but changes made while it cannot reach its servers may not save. If you see connection warnings, pause and wait for Canva to reconnect before closing the tab."
+    }
+  ],
+  "zoho": [
+    {
+      "q": "Why does this page show the US region only?",
+      "a": "Zoho runs separate data centers for regions such as the US, EU, India and Australia, each with its own status page. This tracker follows the US region. If your account is hosted elsewhere, check Zoho's status page for your region."
+    },
+    {
+      "q": "Does a problem with one Zoho app affect the others?",
+      "a": "Usually not. Zoho reports each app separately, such as Mail, CRM, Books and Desk. A problem with Zoho Accounts (sign in) is the exception, because it can stop people getting into every app."
+    }
+  ],
+  "xero": [
+    {
+      "q": "What should my finance team do if Xero is down during payroll or month end?",
+      "a": "Pause bank reconciliation and payroll runs until Xero confirms the issue is resolved, so nothing is posted twice. Note any payments that need to go out today and use your bank directly if they cannot wait."
+    },
+    {
+      "q": "Why are my bank feeds missing transactions in Xero?",
+      "a": "Bank feeds depend on each bank's connection to Xero. Xero lists bank feed problems by bank on its status page, so a delay can affect one bank while Xero itself is working normally."
+    }
+  ],
+  "sage": [
+    {
+      "q": "Which Sage products does this page cover?",
+      "a": "Sage publishes one status page for its cloud products across regions, including Sage Intacct, Sage Business Cloud Accounting and Sage Payroll. Open the incident on Sage's status page to see which product and region it affects."
+    },
+    {
+      "q": "Is a Sage issue in one country likely to affect mine?",
+      "a": "Often not. Sage organizes its status by region, such as North America, the UK and Ireland, and Europe. Check whether the incident names your region before assuming your team is affected."
+    }
+  ],
+  "odoo": [
+    {
+      "q": "Does this cover Odoo Online and Odoo.sh?",
+      "a": "Yes. Odoo's status page reports on Odoo Online (the hosted version) and Odoo.sh (the hosting platform for custom Odoo projects). Self hosted Odoo installations are run by your own team or partner and are not covered."
+    },
+    {
+      "q": "Why does Odoo show maintenance here?",
+      "a": "Odoo posts scheduled maintenance and upgrades on its status page. During maintenance some services can be briefly unavailable, so plan around the window if your team relies on Odoo during that time."
+    }
+  ],
+  "shopify": [
+    {
+      "q": "What happens to my store if Shopify is down?",
+      "a": "Shopify reports the storefront, checkout, admin and point of sale separately. If checkout is affected, customers may not be able to buy, while an admin issue only affects your team's back office work."
+    },
+    {
+      "q": "Should I contact customers during a Shopify outage?",
+      "a": "If checkout is down for more than a few minutes, a short post on your social channels or a banner (once the admin works) can prevent lost trust. Keep it simple: what is affected and that you are watching Shopify's updates."
+    }
+  ],
+  "check-point": [
+    {
+      "q": "Is my network unprotected if Check Point has an incident?",
+      "a": "Usually not. Most incidents affect cloud services such as management portals, threat intelligence updates or Harmony products. Firewalls already running on your site keep enforcing their policies. Check the incident to see which service is named."
+    },
+    {
+      "q": "Which Check Point services are covered?",
+      "a": "Check Point's status page covers its cloud services, including Infinity Portal, Harmony, CloudGuard and threat prevention updates. Appliances you run yourself are monitored by your own team."
+    }
+  ],
+  "mistral-ai": [
+    {
+      "q": "What should I do if Mistral AI's API is failing?",
+      "a": "Check whether the incident names the model or endpoint you use. If your product depends on it, show users a clear message, retry with backoff, or switch to a fallback model until Mistral reports recovery."
+    },
+    {
+      "q": "Does a Mistral API issue affect Le Chat as well?",
+      "a": "Not always. Mistral reports its API and its Le Chat assistant separately. An API problem can leave Le Chat working, and the other way round."
+    }
   ]
 }
