@@ -1,4 +1,8 @@
 {
+  "adobe": {
+    "since": "2026-12-21T20:16:26+00:00",
+    "status": "ok"
+  },
   "akamai": {
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
@@ -7,13 +11,25 @@
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
   },
+  "apple-developer": {
+    "since": "2026-12-21T20:16:26+00:00",
+    "status": "degraded"
+  },
   "asana": {
     "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  },
+  "auth0": {
+    "since": "2026-12-21T20:16:26+00:00",
     "status": "ok"
   },
   "aws": {
     "since": "2026-12-21T20:03:02+00:00",
     "status": "degraded"
+  },
+  "azure-devops": {
+    "since": "2026-12-21T20:16:26+00:00",
+    "status": "ok"
   },
   "bitbucket": {
     "since": "2026-12-21T19:55:43+00:00",
@@ -39,6 +55,14 @@
     "since": "2026-12-21T19:49:08+00:00",
     "status": "ok"
   },
+  "databricks": {
+    "since": "2026-12-21T20:16:26+00:00",
+    "status": "ok"
+  },
+  "datadog": {
+    "since": "2026-12-21T20:16:26+00:00",
+    "status": "ok"
+  },
   "digitalocean": {
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
@@ -46,6 +70,10 @@
   "docker-hub": {
     "since": "2026-12-21T19:55:43+00:00",
     "status": "outage"
+  },
+  "docusign": {
+    "since": "2026-12-21T20:16:26+00:00",
+    "status": "degraded"
   },
   "dropbox": {
     "since": "2026-12-21T19:55:43+00:00",
@@ -59,12 +87,20 @@
     "since": "2026-12-21T19:49:08+00:00",
     "status": "outage"
   },
+  "fastly": {
+    "since": "2026-12-21T20:16:26+00:00",
+    "status": "unknown"
+  },
   "figma": {
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
   },
   "github": {
     "since": "2026-12-21T19:55:43+00:00",
+    "status": "ok"
+  },
+  "gitlab": {
+    "since": "2026-12-21T20:16:26+00:00",
     "status": "ok"
   },
   "google-cloud": {
@@ -75,8 +111,16 @@
     "since": "2026-12-21T20:03:02+00:00",
     "status": "ok"
   },
+  "heroku": {
+    "since": "2026-12-21T20:16:26+00:00",
+    "status": "ok"
+  },
   "hubspot": {
     "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  },
+  "ibm-cloud": {
+    "since": "2026-12-21T20:16:26+00:00",
     "status": "ok"
   },
   "jira": {
@@ -143,12 +187,20 @@
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
   },
+  "pagerduty": {
+    "since": "2026-12-21T20:16:26+00:00",
+    "status": "ok"
+  },
   "palo-alto-networks": {
     "since": "2026-12-21T19:49:08+00:00",
     "status": "degraded"
   },
   "quickbooks": {
     "since": "2026-12-21T19:55:43+00:00",
+    "status": "ok"
+  },
+  "ringcentral": {
+    "since": "2026-12-21T20:16:26+00:00",
     "status": "ok"
   },
   "rovo": {
@@ -158,6 +210,10 @@
   "salesforce": {
     "since": "2026-12-21T20:03:02+00:00",
     "status": "ok"
+  },
+  "sap-cloud": {
+    "since": "2026-12-21T20:16:26+00:00",
+    "status": "unknown"
   },
   "sap-for-me": {
     "since": "2026-12-21T19:55:43+00:00",
@@ -173,6 +229,14 @@
   },
   "snowflake": {
     "since": "2026-12-21T19:49:08+00:00",
+    "status": "ok"
+  },
+  "splunk-cloud": {
+    "since": "2026-12-21T20:16:26+00:00",
+    "status": "maintenance"
+  },
+  "tableau-mulesoft": {
+    "since": "2026-12-21T20:16:26+00:00",
     "status": "ok"
   },
   "trello": {
@@ -191,8 +255,20 @@
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
   },
+  "webex": {
+    "since": "2026-12-21T20:16:26+00:00",
+    "status": "ok"
+  },
+  "zendesk": {
+    "since": "2026-12-21T20:16:26+00:00",
+    "status": "ok"
+  },
   "zoom": {
     "since": "2026-12-21T19:55:43+00:00",
+    "status": "ok"
+  },
+  "zscaler": {
+    "since": "2026-12-21T20:16:26+00:00",
     "status": "ok"
   }
 }

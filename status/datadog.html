@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is Datadog Down? Live Status and Outages | North Velocity Group</title>
+<meta name="description" content="Live Datadog status from Datadog&#x27;s official feed, current incidents, and what an outage means for your business.">
+<link rel="canonical" href="https://northvelocitygroup.com/status/datadog.html">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/styles.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ERXW3HYGB2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ERXW3HYGB2');
+</script>
+<style>
+:root{ --ok:#6FCF97; --warn:#E8B04B; --bad:#F2785C; --soon:#9AA4B1; }
+.nav-current{ color:var(--gold-light) !important; }
+.st-main{ max-width:1120px; margin:0 auto; padding:150px 24px 96px; }
+.st-main a.st-link, .st-crumb a{ color:var(--gold-light); }
+.st-main a.st-link:hover, .st-crumb a:hover{ color:var(--stone); }
+@media (max-width:780px){ .st-main{ padding-top:120px; } }
+.st-crumb{ font-family:var(--font-mono); font-size:12px; letter-spacing:.08em; margin:0 0 20px; }
+.st-h1{ font-size:clamp(34px,5vw,52px); line-height:1.15; }
+.st-h1 em{ color:var(--gold-light); }
+.st-sub{ font-size:18px; margin:14px 0 0; max-width:720px; }
+.st-label{ font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin:0 0 14px; font-weight:500; }
+.st-summary{ display:flex; flex-wrap:wrap; gap:12px 28px; align-items:center; margin-top:28px; font-family:var(--font-mono); font-size:13px; }
+.st-summary span{ display:flex; align-items:center; gap:8px; }
+.st-summary .st-plain{ color:var(--stone); }
+.mark{ width:10px; height:10px; flex-shrink:0; display:inline-block; }
+.mark.ok{ border-radius:50%; background:var(--ok); }
+.mark.warn{ border-radius:2px; background:var(--warn); }
+.mark.bad{ transform:rotate(45deg); background:var(--bad); }
+.mark.soon{ border-radius:50%; border:1.5px solid var(--soon); box-sizing:border-box; }
+.txt-ok{ color:var(--ok); } .txt-warn{ color:var(--warn); } .txt-bad{ color:var(--bad); } .txt-soon{ color:var(--soon); }
+.st-issues{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+.st-issue{ display:flex; justify-content:space-between; align-items:center; gap:16px; background:var(--navy-raised); border:1px solid var(--line); border-radius:6px; padding:22px 24px; color:var(--stone); }
+.st-issue strong{ display:block; font-family:var(--font-display); font-weight:500; font-size:22px; }
+.st-issue:hover{ border-color:var(--gold); }
+.st-group{ margin-top:32px; }
+.st-group h2{ font-size:22px; margin:0 0 12px; }
+.st-tiles{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; }
+.st-tile{ display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--navy-raised); border:1px solid var(--line-soft); border-radius:6px; padding:14px 18px; color:var(--stone); }
+.st-tile:hover{ border-color:var(--gold); }
+.st-tile.is-soon{ background:transparent; color:var(--silver); }
+.st-tile.is-warn{ border-color:rgba(232,176,75,.45); } .st-tile.is-bad{ border-color:rgba(242,120,92,.45); }
+.st-state{ display:flex; align-items:center; gap:8px; font-size:13px; white-space:nowrap; }
+.st-card{ margin-top:32px; background:var(--navy-raised); border:1px solid var(--line); border-radius:6px; padding:32px; display:flex; flex-wrap:wrap; gap:24px 32px; align-items:center; justify-content:space-between; }
+.st-card h2{ font-size:30px; line-height:1.2; margin:4px 0 0; }
+.st-card .big{ width:22px; height:22px; }
+.st-card dl{ margin:0; display:grid; grid-template-columns:auto auto; gap:6px 20px; font-size:14px; }
+.st-card dd{ margin:0; color:var(--stone); }
+.st-box{ border:1px solid var(--line-soft); border-radius:6px; padding:24px; }
+.st-incident{ border-color:var(--line); margin-top:16px; }
+.st-incident h3{ font-family:var(--font-body); font-size:17px; font-weight:600; }
+.st-plain-english{ background:rgba(176,141,87,.08); border:1px solid var(--line); border-radius:6px; padding:28px 32px; }
+.st-notice{ background:var(--navy-raised); border:1px solid var(--line-soft); border-radius:6px; padding:24px; font-family:var(--font-mono); font-size:14px; line-height:1.7; color:var(--stone); }
+.st-cols{ margin-top:48px; display:flex; flex-wrap:wrap; gap:40px; }
+.st-body{ flex:999 1 560px; min-width:0; display:flex; flex-direction:column; gap:44px; }
+.st-body h2{ font-size:26px; margin:0 0 12px; }
+.st-aside{ flex:1 1 260px; display:flex; flex-direction:column; gap:24px; }
+.st-aside ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; font-size:15px; }
+.st-aside li{ display:flex; justify-content:space-between; gap:12px; }
+.st-faq h3{ font-family:var(--font-body); font-size:17px; font-weight:600; margin:0; }
+.st-faq p{ margin:4px 0 20px; }
+.st-disclosure{ margin:56px 0 0; font-size:13px; font-style:italic; border-top:1px solid var(--line-soft); padding-top:20px; }
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <svg viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="30" stroke="#B08D57" stroke-width="1.6"/>
+        <path d="M50 6 L54 30 L50 34 L46 30 Z" fill="#B08D57"/>
+        <path d="M50 94 L54 75 L50 71 L46 75 Z" fill="#B08D57"/>
+        <path d="M6 50 L30 46 L34 50 L30 54 Z" fill="#B08D57"/>
+        <path d="M94 50 L70 46 L66 50 L70 54 Z" fill="#B08D57"/>
+        <text x="50" y="49" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" fill="#F5F1EA">N</text>
+        <line x1="40" y1="57" x2="60" y2="57" stroke="#B08D57" stroke-width="1"/>
+        <text x="50" y="67" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" letter-spacing="1.5" fill="#B08D57">VG</text>
+      </svg>
+      <span class="brand-word">NORTH VELOCITY GROUP</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="/">Home</a>
+      <a href="/what-we-do.html">What We Do</a>
+      <a href="/industries.html">Industries</a>
+      <a href="/insights.html">Insights</a>
+      <a href="/status/" class="nav-current">Status</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 18h18M3 12h18"/></svg>
+    </button>
+  </div>
+</header>
+<main class="st-main">
+<p class="st-crumb"><a href="/status/">&#8592; All services</a> &nbsp;/&nbsp; Datadog</p>
+<h1 class="st-h1">Is Datadog down? <em>Live status</em></h1>
+<p class="st-sub">Datadog status from Datadog&#x27;s official feed, explained for business leaders.</p>
+
+<section class="st-card" aria-label="Current status">
+  <div style="display:flex;gap:20px;align-items:center;flex:1 1 420px">
+    <span class="mark ok big" aria-hidden="true"></span>
+    <div>
+      <p class="st-label txt-ok" style="margin:0">Confirmed by vendor</p>
+      <h2>Datadog is operating normally</h2>
+      
+    </div>
+  </div>
+  <dl>
+    <dt>Status since</dt><dd>Dec 21, 2026 · 3:16 PM ET</dd>
+    <dt>Source</dt><dd><a class="st-link" href="https://status.datadoghq.com" target="_blank" rel="noopener">Datadog status page</a></dd>
+    <dt>Checked</dt><dd>Every 15 minutes</dd>
+  </dl>
+</section>
+<p style="margin:12px 0 0;font-size:14px">This tracks Datadog&#x27;s US1 region. Datadog publishes separate pages for its other regions.</p>
+
+
+<div class="st-cols">
+  <div class="st-body">
+    <section class="st-plain-english">
+      <p class="st-label">In Plain English</p>
+      <h2>What a Datadog outage means for a business</h2>
+      <p style="margin:0">Engineering teams lose monitoring, alerts and logs, which makes other problems harder to spot and fix.</p>
+    </section>
+    <section>
+      <h2>What to tell your team during an outage</h2>
+      <div class="st-notice">Datadog is down (confirmed by Datadog). Please hold work that depends on it and use [YOUR BACKUP PLAN] until it is restored. Next update by [TIME].</div>
+    </section>
+    <section class="st-faq">
+      <h2>Common questions</h2>
+      <h3>Is Datadog down right now?</h3>
+      <p>As of our last check, Datadog reports Datadog is operating normally. We check every 15 minutes.</p>
+      <h3>Is this Datadog&#x27;s official page?</h3>
+      <p>No. North Velocity Group is independent and reads Datadog&#x27;s public status feed. Always confirm with the vendor before acting.</p>
+      <h3>Why might Datadog fail for me when the status is green?</h3>
+      <p>Vendors confirm incidents after investigating, so problems can appear before they are posted. Your sign in provider, network or browser can also be the cause.</p>
+    </section>
+  </div>
+  <aside class="st-aside">
+    <div class="st-box"><p class="st-label">Related services</p><ul><li><a href="/status/new-relic.html">New Relic</a><span class="st-state txt-ok"><span class="mark ok" aria-hidden="true"></span>Operational</span></li><li><a href="/status/splunk-cloud.html">Splunk Cloud</a><span class="st-state txt-warn"><span class="mark warn" aria-hidden="true"></span>Maintenance</span></li></ul></div>
+    <a class="btn btn-solid" href="/contact.html" style="text-align:center">Talk to us about outage readiness</a>
+  </aside>
+</div>
+
+<p class="st-disclosure">North Velocity Group is not affiliated with Datadog. Datadog is a trademark of its owner.</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-word">NORTH VELOCITY GROUP</span>
+        <p class="footer-tag">Align. Modernize. Transform.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul><li><a href="/about.html">About Us</a></li><li><a href="/about.html#approach">Our Approach</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h5>What We Do</h5>
+        <ul><li><a href="/what-we-do.html">Executive Advisory</a></li><li><a href="/what-we-do.html">Strategy &amp; Projects</a></li><li><a href="/what-we-do.html">Transformation</a></li><li><a href="/what-we-do.html">Governance &amp; Risk</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <ul><li><a href="/insights.html">Insights</a></li><li><a href="/status/">Enterprise Tech Status</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <ul><li><a href="/contact.html">Schedule a Consultation</a></li><li><a href="https://www.linkedin.com/company/north-velocity-group" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+      </div>
+    </div>
+    <div class="hairline"></div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 North Velocity Group. All rights reserved.</span>
+      <span><a href="/privacy-policy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="/terms-of-use.html">Terms of Use</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+</script>
+</body>
+</html>
