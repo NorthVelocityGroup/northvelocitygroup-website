@@ -559,7 +559,7 @@ HEADER = """<header class="site-nav">
       <a href="/what-we-do.html">What We Do</a>
       <a href="/industries.html">Industries</a>
       <a href="/insights.html">Insights</a>
-      <a href="/status/" class="nav-current">Status</a>
+      <a href="/status/" class="nav-current">Outage Tracker</a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
     </nav>
@@ -586,7 +586,7 @@ FOOTER = """<footer class="site-footer">
       </div>
       <div class="footer-col">
         <h5>Resources</h5>
-        <ul><li><a href="/insights.html">Insights</a></li><li><a href="/status/">Enterprise Tech Status</a></li></ul>
+        <ul><li><a href="/insights.html">Insights</a></li><li><a href="/status/">Outage Tracker</a></li></ul>
       </div>
       <div class="footer-col">
         <h5>Connect</h5>
@@ -748,14 +748,14 @@ def build_overview(cfg, services, results, state):
                              f'<span class="st-state txt-soon"><span class="mark soon" aria-hidden="true"></span>Vendor page</span></a>')
         groups.append(f'<section class="st-group"><h2>{e(cat)}</h2><div class="st-tiles">{"".join(tiles)}</div></section>')
 
-    body = f"""<h1 class="st-h1">Enterprise tech <em>status</em></h1>
+    body = f"""<h1 class="st-h1">Enterprise Tech <em>Outage Tracker</em></h1>
 <p class="st-sub">Live status of the platforms businesses run on. Select a service for details.</p>
 {summary}
 {issues_html}
 <div style="margin-top:48px">{"".join(groups)}</div>
 <p class="st-disclosure">Statuses come from each vendor's public status feed. Services marked "Vendor page" are not yet monitored here and link to the vendor's own status page. North Velocity Group is independent and not affiliated with these vendors.</p>"""
 
-    return page("Enterprise Tech Status: Is It Down? | North Velocity Group",
+    return page("Enterprise Tech Outage Tracker: Is It Down? | North Velocity Group",
                 "Live status of AWS, Microsoft, Atlassian, Salesforce, SAP and other enterprise platforms, with plain English impact for business leaders.",
                 settings["site_url"] + "/status/", body, settings["launched"])
 
@@ -799,7 +799,7 @@ def build_detail(cfg, service, services, results, state):
         faq_now = f"{e(vendor)} reports that {e(name)} {s['headline']}. See the incident details above."
 
     crumb_vendor = "" if vendor == name else f"{e(vendor)} &nbsp;/&nbsp; "
-    body = f"""<p class="st-crumb"><a href="/status/">&#8592; All services</a> &nbsp;/&nbsp; {crumb_vendor}{e(name)}</p>
+    body = f"""<p class="st-crumb"><a href="/status/">&#8592; Outage Tracker</a> &nbsp;/&nbsp; {crumb_vendor}{e(name)}</p>
 <h1 class="st-h1">Is {e(name)} down? <em>Live status</em></h1>
 <p class="st-sub">{e(name)} status from {e(owns(vendor))} official feed, explained for business leaders.</p>
 
