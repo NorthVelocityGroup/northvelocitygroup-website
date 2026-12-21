@@ -559,9 +559,9 @@ HEADER = """<header class="site-nav">
       <a href="/what-we-do.html">What We Do</a>
       <a href="/industries.html">Industries</a>
       <a href="/insights.html">Insights</a>
-      <a href="/status/" class="nav-current">Outage Tracker</a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
+      <a href="/status/" class="nav-current">Outage Tracker</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 18h18M3 12h18"/></svg>
