@@ -39,6 +39,14 @@
     "since": "2026-12-21T19:49:08+00:00",
     "status": "ok"
   },
+  "canva": {
+    "since": "2026-12-21T23:56:40+00:00",
+    "status": "ok"
+  },
+  "check-point": {
+    "since": "2026-12-21T23:56:40+00:00",
+    "status": "degraded"
+  },
   "cisco-meraki": {
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
@@ -111,6 +119,10 @@
     "since": "2026-12-21T20:16:26+00:00",
     "status": "ok"
   },
+  "hetzner": {
+    "since": "2026-12-21T23:56:40+00:00",
+    "status": "degraded"
+  },
   "hubspot": {
     "since": "2026-12-21T19:49:08+00:00",
     "status": "ok"
@@ -143,6 +155,10 @@
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
   },
+  "mistral-ai": {
+    "since": "2026-12-21T23:56:40+00:00",
+    "status": "ok"
+  },
   "monday": {
     "since": "2026-12-21T19:49:08+00:00",
     "status": "ok"
@@ -167,6 +183,10 @@
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
   },
+  "odoo": {
+    "since": "2026-12-21T23:56:40+00:00",
+    "status": "ok"
+  },
   "okta": {
     "since": "2026-12-21T20:03:02+00:00",
     "status": "ok"
@@ -182,6 +202,10 @@
   "oracle-cloud": {
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
+  },
+  "ovhcloud": {
+    "since": "2026-12-21T23:56:40+00:00",
+    "status": "degraded"
   },
   "pagerduty": {
     "since": "2026-12-21T20:16:26+00:00",
@@ -203,8 +227,16 @@
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
   },
+  "sage": {
+    "since": "2026-12-21T23:56:40+00:00",
+    "status": "degraded"
+  },
   "salesforce": {
     "since": "2026-12-21T20:03:02+00:00",
+    "status": "ok"
+  },
+  "shopify": {
+    "since": "2026-12-21T23:56:40+00:00",
     "status": "ok"
   },
   "slack": {
@@ -247,9 +279,17 @@
     "since": "2026-12-21T20:16:26+00:00",
     "status": "ok"
   },
+  "xero": {
+    "since": "2026-12-21T23:56:40+00:00",
+    "status": "ok"
+  },
   "zendesk": {
     "since": "2026-12-21T20:16:26+00:00",
     "status": "ok"
+  },
+  "zoho": {
+    "since": "2026-12-21T23:56:40+00:00",
+    "status": "unknown"
   },
   "zoom": {
     "since": "2026-12-21T19:55:43+00:00",

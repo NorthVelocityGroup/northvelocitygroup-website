@@ -156,6 +156,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://northvelocitygroup.com/status/ovhcloud.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://northvelocitygroup.com/status/hetzner.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://northvelocitygroup.com/status/cloudflare.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>hourly</changefreq>
@@ -247,6 +259,12 @@
   </url>
   <url>
     <loc>https://northvelocitygroup.com/status/docusign.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://northvelocitygroup.com/status/canva.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.7</priority>
@@ -354,6 +372,36 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://northvelocitygroup.com/status/zoho.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://northvelocitygroup.com/status/xero.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://northvelocitygroup.com/status/sage.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://northvelocitygroup.com/status/odoo.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://northvelocitygroup.com/status/shopify.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://northvelocitygroup.com/status/okta.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>hourly</changefreq>
@@ -379,6 +427,12 @@
   </url>
   <url>
     <loc>https://northvelocitygroup.com/status/palo-alto-networks.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://northvelocitygroup.com/status/check-point.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.7</priority>
@@ -499,6 +553,12 @@
   </url>
   <url>
     <loc>https://northvelocitygroup.com/status/uipath.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://northvelocitygroup.com/status/mistral-ai.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.7</priority>
