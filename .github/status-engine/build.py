@@ -754,7 +754,7 @@ def build_overview(cfg, services, results, state):
 {summary}
 {issues_html}
 <div style="margin-top:48px">{"".join(groups)}</div>
-<p class="st-disclosure">Statuses come from each vendor's public status feed. Services marked "Vendor page" are not yet monitored here and link to the vendor's own status page. Internet and phone carriers check outages by address or account, so those tiles link to each carrier's own outage checker. North Velocity Group is independent and not affiliated with these vendors.</p>"""
+<p class="st-disclosure">Statuses come from each vendor's public status feed. Services marked "Vendor page" are not yet monitored here and link to the vendor's own status page. North Velocity Group is independent and not affiliated with these vendors.</p>"""
 
     return page("Enterprise Tech Outage Tracker: Is It Down? | North Velocity Group",
                 "Live status of AWS, Microsoft, Atlassian, Salesforce, SAP and other enterprise platforms, with plain English impact for business leaders.",
