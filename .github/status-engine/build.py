@@ -17,6 +17,7 @@ where the folder holds one <slug>.json file per connected service.
 """
 
 import argparse
+import email.utils
 import html
 import json
 import os
@@ -102,7 +103,8 @@ def fetch_raw(service, sample_dir):
     if sample_dir:
         with open(os.path.join(sample_dir, service["slug"] + ".raw"), "rb") as f:
             return f.read()
-    return get_bytes(service["feed"])
+    url = service["feed"].replace("{today}", datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+    return get_bytes(url)
 
 
 def read_status(summary):
@@ -217,7 +219,13 @@ def read_okta(raw, service):
 
 def read_salesforce(raw, service):
     incidents, key = [], "ok"
+    include, exclude = service.get("include"), service.get("exclude")
     for inc in json.loads(as_text(raw)):
+        svc_keys = inc.get("serviceKeys") or []
+        if include and not any(re.match(include, k, re.I) for k in svc_keys):
+            continue
+        if exclude and svc_keys and all(re.match(exclude, k, re.I) for k in svc_keys):
+            continue
         key = "outage" if inc.get("affectsAll") else ("degraded" if key != "outage" else key)
         events = sorted(inc.get("IncidentEvents") or [], key=lambda ev: ev.get("createdAt") or "")
         where = inc.get("instanceKeys") or inc.get("serviceKeys") or []
@@ -247,8 +255,253 @@ def read_slack(raw, service):
     return key, incidents
 
 
+
+def worst(*keys):
+    order = ["ok", "maintenance", "degraded", "outage"]
+    return max(keys, key=order.index)
+
+
+def inc(name, body="", stage="", link=""):
+    return {"name": plain(name, 200), "stage": plain(stage, 80), "body": plain(body), "link": link}
+
+
+def read_statusio(raw, service):
+    """GitLab, Databricks (status.io)."""
+    res = json.loads(as_text(raw)).get("result", {})
+    code = int((res.get("status_overall") or {}).get("status_code") or 100)
+    key = {100: "ok", 200: "maintenance", 300: "degraded", 400: "degraded", 500: "outage"}.get(code, "degraded")
+    incidents = []
+    for i in res.get("incidents") or []:
+        msgs = i.get("messages") or []
+        incidents.append(inc(i.get("name") or "Incident", msgs[-1].get("details", "") if msgs else "", link=service["official"]))
+    if key == "ok" and incidents:
+        key = "degraded"
+    return key, incidents
+
+
+def read_heroku(raw, service):
+    data = json.loads(as_text(raw))
+    colors = [x.get("status") for x in data.get("status") or []]
+    key = "outage" if "red" in colors else ("degraded" if "yellow" in colors else "ok")
+    incidents = []
+    for i in data.get("incidents") or []:
+        ups = i.get("updates") or []
+        incidents.append(inc(i.get("title") or "Heroku incident", ups[0].get("contents", "") if ups else "",
+                             link=i.get("full_url") or service["official"]))
+    return key, incidents
+
+
+def read_azure_devops(raw, service):
+    st = json.loads(as_text(raw)).get("status") or {}
+    health = (st.get("health") or "").lower()
+    key = {"healthy": "ok", "advisory": "degraded", "degraded": "degraded", "unhealthy": "outage"}.get(health, "degraded")
+    return key, ([] if key == "ok" else [inc("Azure DevOps service health", st.get("message", ""), health, service["official"])])
+
+
+def read_apple(raw, service):
+    text = as_text(raw).strip()
+    text = text[text.index("(") + 1: text.rindex(")")] if text.startswith("jsonCallback") else text
+    key, incidents = "ok", []
+    for svc in json.loads(text).get("services") or []:
+        for ev in svc.get("events") or []:
+            if (ev.get("eventStatus") or "").lower() != "ongoing":
+                continue
+            kind = (ev.get("statusType") or "").lower()
+            key = worst(key, "outage" if kind == "outage" else ("maintenance" if kind == "maintenance" else "degraded"))
+            incidents.append(inc(f"{svc.get('serviceName')}: {ev.get('statusType')}", ev.get("message", ""),
+                                 ev.get("usersAffected") or "", service["official"]))
+    return key, incidents
+
+
+def read_datadog(raw, service):
+    data = json.loads(as_text(raw))
+    key, incidents = "ok", []
+    for c in data.get("components") or []:
+        st = (c.get("status") or "").lower()
+        if "major" in st:
+            key = worst(key, "outage")
+        elif st not in ("operational", "") and "maintenance" not in st:
+            key = worst(key, "degraded")
+    for i in data.get("incidents") or []:
+        if (i.get("currentStatus") or "").lower() == "resolved" or i.get("resolved"):
+            continue
+        key = worst(key, "degraded")
+        incidents.append(inc(i.get("title") or "Datadog incident", i.get("description", ""), i.get("currentStatus", ""), service["official"]))
+    return key, incidents
+
+
+def read_zendesk(raw, service):
+    key, incidents = "ok", []
+    for item in json.loads(as_text(raw)).get("data") or []:
+        a = item.get("attributes") or {}
+        if (a.get("status") or "").lower() == "resolved" or a.get("resolvedAt") or a.get("internalToolsOnly"):
+            continue
+        key = worst(key, "outage" if a.get("outage") else "degraded")
+        incidents.append(inc(a.get("name") or "Zendesk incident", "", a.get("status", ""),
+                             f"https://status.zendesk.com/incidents/{item.get('id')}" if item.get("id") else service["official"]))
+    return key, incidents
+
+
+def read_auth0(raw, service):
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', as_text(raw), re.S)
+    props = json.loads(m.group(1))["props"]["pageProps"]
+    key, incidents = "ok", []
+    for region in props.get("activeIncidents") or []:
+        for i in (region.get("response") or {}).get("incidents") or []:
+            if (i.get("status") or "").lower() in ("operational", "resolved", "postmortem") or i.get("resolved_at"):
+                continue
+            key = worst(key, "outage" if (i.get("impact") or "") in ("major", "critical") else "degraded")
+            ups = i.get("incident_updates") or []
+            incidents.append(inc(f"{region.get('region', '')}: {i.get('name', 'Incident')}", ups[0].get("body", "") if ups else "",
+                                 i.get("status", ""), service["official"]))
+    return key, incidents
+
+
+def read_pagerduty(raw, service):
+    impacted = json.loads(as_text(raw)).get("impacted_services") or []
+    if not impacted:
+        return "ok", []
+    names = ", ".join(str(x.get("name") or x.get("service_name") or x) for x in impacted[:6]) if isinstance(impacted[0], dict) else ""
+    return "degraded", [inc("PagerDuty services impacted", names, link=service["official"])]
+
+
+def read_docusign(raw, service):
+    key, incidents = "ok", []
+    for i in json.loads(as_text(raw)).get("incidents") or []:
+        if (i.get("status") or "").lower() in ("resolved", "completed", "postmortem"):
+            continue
+        impact = (i.get("impact") or "").lower()
+        key = worst(key, "outage" if "outage" in impact else ("maintenance" if "maint" in impact else "degraded"))
+        evs = sorted(i.get("events") or [], key=lambda e: e.get("displayAt") or "")
+        incidents.append(inc(i.get("title") or "Docusign incident", evs[-1].get("body", "") if evs else "", i.get("status", ""), service["official"]))
+    return key, incidents
+
+
+def read_zscaler(raw, service):
+    clouds = (json.loads(as_text(raw)).get("data") or {}).get("clouds") or []
+    affected = [c.get("title") for c in clouds if str((c.get("cloud_status") or {}).get("core_cloud_services", "1")) != "1"]
+    if not affected:
+        return "ok", []
+    return "degraded", [inc("Core cloud services affected on " + ", ".join(affected[:6]), link=service["official"])]
+
+
+def read_webex(raw, service):
+    data = json.loads(as_text(raw))
+    key, flat = "ok", []
+    def walk(c):
+        flat.append(c)
+        for child in c.get("components") or []:
+            walk(child)
+    for c in data.get("components") or []:
+        walk(c)
+    for c in flat:
+        st = (c.get("status") or "").lower()
+        if "major" in st or st == "outage":
+            key = worst(key, "outage")
+        elif "outage" in st or "degraded" in st:
+            key = worst(key, "degraded")
+    incidents = []
+    for i in data.get("unResolvedIncidents") or []:
+        key = worst(key, "degraded")
+        incidents.append(inc(i.get("incidentName") or i.get("name") or i.get("title") or "Webex incident",
+                             i.get("description") or "", i.get("status") or "", service["official"]))
+    return key, incidents
+
+
+def read_ringcentral(raw, service):
+    key, incidents = "ok", []
+    for row in json.loads(as_text(raw)):
+        level = (row.get("level") or "Good")
+        if level.lower() in ("good", "ok", "operational"):
+            continue
+        key = worst(key, "outage" if re.search(r"outage|down|critical", level, re.I) else "degraded")
+        alerts = row.get("alerts") or []
+        detail = " ".join(str(a.get("message") or a.get("text") or a.get("title") or "") if isinstance(a, dict) else str(a) for a in alerts[:2])
+        incidents.append(inc(f"{row.get('service')} ({row.get('region')}): {level}", detail, link=service["official"]))
+    return key, incidents
+
+
+def read_sap(raw, service):
+    key, incidents = "ok", []
+    for sol in json.loads(as_text(raw)).get("solutions") or []:
+        for prod in sol.get("products") or []:
+            for dc in prod.get("dataCenters") or []:
+                for ev in dc.get("events") or []:
+                    if (ev.get("status") or "").lower() != "ongoing":
+                        continue
+                    kind = "maintenance" if ev.get("type") == "M" else "degraded"
+                    key = worst(key, kind)
+                    share = ev.get("affectedTenants")
+                    incidents.append(inc(f"{prod.get('name')} (data center {dc.get('id')})",
+                                         f"{share}% of tenants in this data center affected." if share else "",
+                                         "maintenance" if kind == "maintenance" else "ongoing incident", service["official"]))
+    return key, incidents
+
+
+def read_adobe(raw, service):
+    data = json.loads(as_text(raw))
+    key, incidents = "ok", []
+    for i in ((data.get("incidentEvent") or {}).get("incidents") or {}).values():
+        for prod in (i.get("products") or {}).values():
+            if prod.get("endedOn"):
+                continue
+            hist = prod.get("history") or {}
+            last = hist[max(hist, key=lambda k: int(k))] if hist else {}
+            if (last.get("status") or "").lower() == "closed":
+                continue
+            sev = (last.get("severity") or "").lower()
+            if sev in ("trivial", ""):
+                continue
+            key = worst(key, "outage" if sev in ("major", "critical") else "degraded")
+            incidents.append(inc(f"{prod.get('name', 'Adobe product')}: {last.get('severity')} issue", "",
+                                 last.get("operationsImpact") or "", service["official"]))
+    return key, incidents
+
+
+def read_ibm(raw, service):
+    root = ET.fromstring(as_text(raw))
+    cutoff = datetime.now(timezone.utc) - timedelta(days=3)
+    incidents = []
+    for item in root.iter("item"):
+        if (item.findtext("category") or "").strip().lower() != "incident":
+            continue
+        title = (item.findtext("title") or "").strip()
+        if re.match(r"(resolved|completed|cancel)", title, re.I):
+            continue
+        try:
+            when = email.utils.parsedate_to_datetime(item.findtext("pubDate"))
+        except (TypeError, ValueError):
+            continue
+        if when < cutoff:
+            continue
+        incidents.append(inc(title, item.findtext("description") or "", link=item.findtext("link") or service["official"]))
+    return ("degraded" if incidents else "ok"), incidents
+
+
+def read_fastly(raw, service):
+    page = as_text(raw)
+    m = re.search(r'class="sc-state-([a-z_-]+)"', page)
+    state = m.group(1) if m else "unknown"
+    title = re.search(r'<h1 class="sc-hero__title">(.*?)</h1>', page, re.S)
+    if state in ("operational", "ok", "none", "good"):
+        return "ok", []
+    if "maint" in state:
+        key = "maintenance"
+    elif re.search(r"major|outage|critical", state):
+        key = "outage"
+    elif state == "unknown":
+        raise ValueError("status banner not found")
+    else:
+        key = "degraded"
+    return key, [inc(plain(title.group(1)) if title else "Fastly status update", stage=state.replace("_", " "), link=service["official"])]
+
 READERS = {"aws": read_aws, "google": read_google, "rss": read_rss, "m365": read_m365,
-           "okta": read_okta, "salesforce": read_salesforce, "slack": read_slack}
+           "okta": read_okta, "salesforce": read_salesforce, "slack": read_slack,
+           "statusio": read_statusio, "heroku": read_heroku, "azure_devops": read_azure_devops,
+           "apple": read_apple, "datadog": read_datadog, "zendesk": read_zendesk, "auth0": read_auth0,
+           "pagerduty": read_pagerduty, "docusign": read_docusign, "zscaler": read_zscaler,
+           "webex": read_webex, "ringcentral": read_ringcentral, "sap": read_sap, "adobe": read_adobe,
+           "ibm": read_ibm, "fastly": read_fastly}
 
 
 def check_service(service, sample_dir):
