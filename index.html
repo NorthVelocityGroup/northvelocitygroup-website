@@ -65,13 +65,25 @@
       <a href="what-we-do.html" class="btn btn-ghost">Explore Our Practice</a>
     </div>
   </div>
+</section>
 
+<!-- ============ TRUST BAND ============ -->
+<section class="trust-section">
   <div class="wrap trust-bar">
     <span class="eyebrow" style="white-space:nowrap;">Advisory Focus</span>
     <div class="hairline" style="flex:1;"></div>
     <ul class="trust-list">
       <li>Enterprise Technology</li><li>AI &amp; Automation</li><li>Governance &amp; Risk</li>
       <li>Contact Centers &amp; UC</li><li>Operational Excellence</li>
+    </ul>
+  </div>
+
+  <div class="wrap trust-bar trust-bar-tight">
+    <span class="eyebrow" style="white-space:nowrap;">Advisory Experience</span>
+    <div class="hairline" style="flex:1;"></div>
+    <ul class="trust-list">
+      <li>Global Aerospace &amp; Defense</li><li>National Telecommunications</li>
+      <li>Legal Practices</li><li>Global Enterprises</li>
     </ul>
   </div>
 </section>
@@ -297,8 +309,18 @@
 .hero-mark{ position:absolute; top:24px; right:24px; width:52px; height:52px; opacity:0.9; }
 .hero-mark svg{ width:100%; height:100%; }
 
-.trust-bar{ display:flex; align-items:center; gap:24px; padding:56px 0 40px; }
+.trust-bar{ display:flex; align-items:center; gap:24px; padding-top:56px; padding-bottom:40px; }
+.trust-section{ border-bottom:1px solid var(--line-soft); }
+.hero-fullbleed .hero-fb-content{ margin-left:0; }
+.trust-bar-tight{ padding-top:0; }
 .trust-list{ display:flex; gap:34px; flex-wrap:wrap; font-family:var(--font-mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--silver); white-space:nowrap; }
+@media (max-width: 760px){
+  .trust-bar{ flex-direction:column; align-items:flex-start; gap:12px; padding-top:40px; padding-bottom:28px; }
+  .trust-bar-tight{ padding-top:0; }
+  .trust-bar .hairline{ display:none; }
+  .trust-list{ gap:10px 22px; white-space:normal; padding:0; margin:0; }
+  .trust-list li{ margin:0; line-height:1.6; }
+}
 
 .section{ padding:100px 0; }
 .section-head{ max-width:640px; margin-bottom:56px; }
