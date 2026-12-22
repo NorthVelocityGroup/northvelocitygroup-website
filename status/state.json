@@ -156,8 +156,8 @@
     "status": "ok"
   },
   "mistral-ai": {
-    "since": "2026-12-22T16:15:08+00:00",
-    "status": "outage"
+    "since": "2026-12-22T21:34:04+00:00",
+    "status": "ok"
   },
   "monday": {
     "since": "2026-12-21T19:49:08+00:00",
@@ -268,16 +268,16 @@
     "status": "degraded"
   },
   "uipath": {
-    "since": "2026-12-22T16:15:08+00:00",
-    "status": "degraded"
+    "since": "2026-12-22T21:34:04+00:00",
+    "status": "ok"
   },
   "vercel": {
     "since": "2026-12-21T19:55:43+00:00",
     "status": "ok"
   },
   "webex": {
-    "since": "2026-12-21T20:16:26+00:00",
-    "status": "ok"
+    "since": "2026-12-22T21:34:04+00:00",
+    "status": "degraded"
   },
   "xero": {
     "since": "2026-12-21T23:56:40+00:00",
