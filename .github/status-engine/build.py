@@ -124,9 +124,7 @@ def read_status(summary):
             continue
         updates = inc.get("incident_updates") or []
         latest = updates[0] if updates else {}
-        body = (latest.get("body") or "").strip()
-        if len(body) > 500:
-            body = body[:497].rsplit(" ", 1)[0] + "..."
+        body = plain(latest.get("body") or "")
         incidents.append({
             "name": inc.get("name") or "Incident",
             "stage": (latest.get("status") or inc.get("status") or "").replace("_", " "),
