@@ -94,7 +94,13 @@ def fetch_summary(service, sample_dir):
     base = service["feed"].rstrip("/") + "/api/v2/"
     for name in ("summary.json", "status.json"):
         try:
-            return json.loads(as_text(get_bytes(base + name)))
+            try:
+                raw = get_bytes(base + name, service.get("timeout", 20))
+            except (urllib.error.URLError, TimeoutError) as err:
+                if isinstance(err, urllib.error.HTTPError):
+                    raise
+                raw = get_bytes(base + name, service.get("timeout", 20))  # one retry for a slow feed
+            return json.loads(as_text(raw))
         except urllib.error.HTTPError as err:
             if err.code != 404 or name == "status.json":
                 raise
