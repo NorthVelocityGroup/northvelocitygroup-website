@@ -244,8 +244,8 @@
     "status": "degraded"
   },
   "salesforce": {
-    "since": "2026-12-24T15:02:41+00:00",
-    "status": "degraded"
+    "since": "2026-12-24T20:49:35+00:00",
+    "status": "ok"
   },
   "shopify": {
     "since": "2026-12-21T23:56:40+00:00",
