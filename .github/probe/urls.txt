@@ -1,0 +1,6 @@
+https://status.ptc.com/api/v2/summary.json
+https://status.sw.siemens.com/api/v2/summary.json
+https://health.autodesk.com/api/v2/summary.json
+https://health.autodesk.com/
+https://www.3ds.com/support/cloud
+https://status.onshape.com/api/v2/summary.json
