@@ -164,8 +164,8 @@
     "status": "ok"
   },
   "monday": {
-    "since": "2026-12-24T15:02:41+00:00",
-    "status": "unknown"
+    "since": "2026-12-24T15:25:47+00:00",
+    "status": "ok"
   },
   "mongodb-cloud": {
     "since": "2026-12-21T19:49:08+00:00",
@@ -236,8 +236,8 @@
     "status": "ok"
   },
   "rovo": {
-    "since": "2026-12-24T15:02:41+00:00",
-    "status": "unknown"
+    "since": "2026-12-24T15:25:47+00:00",
+    "status": "ok"
   },
   "sage": {
     "since": "2026-12-21T23:56:40+00:00",
@@ -260,8 +260,8 @@
     "status": "ok"
   },
   "smartsheet": {
-    "since": "2026-12-24T15:02:41+00:00",
-    "status": "unknown"
+    "since": "2026-12-24T15:25:47+00:00",
+    "status": "ok"
   },
   "snowflake": {
     "since": "2026-12-21T19:49:08+00:00",
@@ -284,8 +284,8 @@
     "status": "degraded"
   },
   "uipath": {
-    "since": "2026-12-24T15:02:41+00:00",
-    "status": "unknown"
+    "since": "2026-12-24T15:25:47+00:00",
+    "status": "ok"
   },
   "vercel": {
     "since": "2026-12-21T19:55:43+00:00",
