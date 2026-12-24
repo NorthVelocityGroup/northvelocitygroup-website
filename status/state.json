@@ -12,8 +12,8 @@
     "status": "ok"
   },
   "apple-developer": {
-    "since": "2026-12-21T20:16:26+00:00",
-    "status": "degraded"
+    "since": "2026-12-24T07:54:05+00:00",
+    "status": "ok"
   },
   "asana": {
     "since": "2026-12-21T19:49:08+00:00",
@@ -160,8 +160,8 @@
     "status": "ok"
   },
   "monday": {
-    "since": "2026-12-23T21:13:47+00:00",
-    "status": "maintenance"
+    "since": "2026-12-24T07:54:05+00:00",
+    "status": "ok"
   },
   "mongodb-cloud": {
     "since": "2026-12-21T19:49:08+00:00",
@@ -288,8 +288,8 @@
     "status": "ok"
   },
   "zoho": {
-    "since": "2026-12-21T23:58:08+00:00",
-    "status": "ok"
+    "since": "2026-12-24T07:54:05+00:00",
+    "status": "unknown"
   },
   "zoom": {
     "since": "2026-12-21T19:55:43+00:00",
