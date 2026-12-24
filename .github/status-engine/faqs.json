@@ -748,5 +748,45 @@
       "q": "Does a Mistral API issue affect Le Chat as well?",
       "a": "Not always. Mistral reports its API and its Le Chat assistant separately. An API problem can leave Le Chat working, and the other way round."
     }
+  ],
+  "ptc-windchill": [
+    {
+      "q": "Does this page cover Windchill running on our own servers?",
+      "a": "No. PTC's status page reports on its cloud services, including Windchill+. If your company runs Windchill on its own servers or in its own cloud account, an outage there is handled by your IT team or hosting partner and will not show here."
+    },
+    {
+      "q": "What should engineering do if Windchill+ is down before a release?",
+      "a": "Hold change approvals and releases until PTC confirms recovery, so nothing is released from an incomplete record. Note which change notices were in progress and check them once service returns."
+    }
+  ],
+  "onshape": [
+    {
+      "q": "Will I lose my Onshape design work during an outage?",
+      "a": "Onshape saves every change to its cloud as you work, so finished edits are kept. Changes made while Onshape cannot reach its servers may not save, so pause and wait for it to reconnect if you see connection warnings."
+    },
+    {
+      "q": "Why does Onshape list regions on its status page?",
+      "a": "Onshape runs its CAD service from several regions, such as North America, Europe and Asia Pacific. A problem may affect one region only, so check which region the incident names."
+    }
+  ],
+  "siemens-teamcenter-x": [
+    {
+      "q": "Which Siemens products does this page cover?",
+      "a": "Siemens publishes one status page for its Xcelerator cloud services, including Teamcenter X, Designcenter X, Simcenter X and Teamcenter Share. Teamcenter installed on your own servers is not covered."
+    },
+    {
+      "q": "Is a Siemens incident in one region likely to affect us?",
+      "a": "Often not. Siemens reports each service by region (Americas, Europe, Asia and China). Check whether the incident names the region your company's environment runs in."
+    }
+  ],
+  "autodesk": [
+    {
+      "q": "Which Autodesk products does this page cover?",
+      "a": "Autodesk's Health Dashboard covers its cloud services, such as Autodesk Construction Cloud, BIM 360, Fusion, Forma, the Autodesk account and its developer APIs. Desktop software such as AutoCAD or Revit keeps working offline, but cloud saving, sharing and sign in can be affected."
+    },
+    {
+      "q": "Can I still use AutoCAD or Revit if Autodesk is having an outage?",
+      "a": "Usually yes for work on local files, as long as you are already signed in. Problems with Autodesk account sign in or licensing can stop the software from opening, and cloud worksharing in Revit depends on Autodesk's cloud services."
+    }
   ]
 }
