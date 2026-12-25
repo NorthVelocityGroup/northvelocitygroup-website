@@ -109,7 +109,7 @@
   <!-- outage-tracker:start -->
   <url>
     <loc>https://northvelocitygroup.com/status/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -577,7 +577,7 @@
   </url>
   <url>
     <loc>https://northvelocitygroup.com/status/uipath.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.7</priority>
   </url>
