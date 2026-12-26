@@ -164,8 +164,8 @@
     "status": "outage"
   },
   "monday": {
-    "since": "2026-12-26T06:43:45+00:00",
-    "status": "ok"
+    "since": "2026-12-26T22:27:40+00:00",
+    "status": "maintenance"
   },
   "mongodb-cloud": {
     "since": "2026-12-21T19:49:08+00:00",
