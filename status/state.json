@@ -1,7 +1,7 @@
 {
   "adobe": {
-    "since": "2026-12-23T15:58:13+00:00",
-    "status": "ok"
+    "since": "2026-12-27T08:26:35+00:00",
+    "status": "outage"
   },
   "akamai": {
     "since": "2026-12-21T19:55:43+00:00",
@@ -48,8 +48,8 @@
     "status": "ok"
   },
   "check-point": {
-    "since": "2026-12-21T23:58:08+00:00",
-    "status": "ok"
+    "since": "2026-12-27T08:26:35+00:00",
+    "status": "maintenance"
   },
   "cisco-meraki": {
     "since": "2026-12-21T19:55:43+00:00",
@@ -160,12 +160,12 @@
     "status": "ok"
   },
   "mistral-ai": {
-    "since": "2026-12-27T01:50:22+00:00",
-    "status": "degraded"
+    "since": "2026-12-27T08:26:35+00:00",
+    "status": "ok"
   },
   "monday": {
-    "since": "2026-12-26T22:27:40+00:00",
-    "status": "maintenance"
+    "since": "2026-12-27T08:26:35+00:00",
+    "status": "ok"
   },
   "mongodb-cloud": {
     "since": "2026-12-21T19:49:08+00:00",
@@ -252,8 +252,8 @@
     "status": "ok"
   },
   "siemens-teamcenter-x": {
-    "since": "2026-12-24T15:02:41+00:00",
-    "status": "ok"
+    "since": "2026-12-27T08:26:35+00:00",
+    "status": "maintenance"
   },
   "slack": {
     "since": "2026-12-21T20:03:02+00:00",
