@@ -24,8 +24,8 @@
     "status": "ok"
   },
   "autodesk": {
-    "since": "2026-12-24T15:02:41+00:00",
-    "status": "ok"
+    "since": "2026-12-27T20:05:41+00:00",
+    "status": "degraded"
   },
   "aws": {
     "since": "2026-12-21T20:03:02+00:00",
