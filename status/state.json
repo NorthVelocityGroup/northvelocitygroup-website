@@ -160,8 +160,8 @@
     "status": "ok"
   },
   "mistral-ai": {
-    "since": "2026-12-26T06:43:45+00:00",
-    "status": "outage"
+    "since": "2026-12-27T01:50:22+00:00",
+    "status": "degraded"
   },
   "monday": {
     "since": "2026-12-26T22:27:40+00:00",
