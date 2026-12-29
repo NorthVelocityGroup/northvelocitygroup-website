@@ -124,8 +124,8 @@
     "status": "ok"
   },
   "hetzner": {
-    "since": "2026-12-21T23:56:40+00:00",
-    "status": "degraded"
+    "since": "2026-12-29T00:31:11+00:00",
+    "status": "maintenance"
   },
   "hubspot": {
     "since": "2026-12-21T19:49:08+00:00",
@@ -240,8 +240,8 @@
     "status": "ok"
   },
   "sage": {
-    "since": "2026-12-28T15:51:55+00:00",
-    "status": "outage"
+    "since": "2026-12-29T00:31:11+00:00",
+    "status": "degraded"
   },
   "salesforce": {
     "since": "2026-12-24T20:49:35+00:00",
