@@ -4,8 +4,8 @@
     "status": "ok"
   },
   "akamai": {
-    "since": "2026-12-29T07:42:04+00:00",
-    "status": "degraded"
+    "since": "2026-12-29T15:58:35+00:00",
+    "status": "ok"
   },
   "anthropic-claude": {
     "since": "2026-12-21T19:55:43+00:00",
@@ -124,8 +124,8 @@
     "status": "ok"
   },
   "hetzner": {
-    "since": "2026-12-29T00:31:11+00:00",
-    "status": "maintenance"
+    "since": "2026-12-29T15:58:35+00:00",
+    "status": "ok"
   },
   "hubspot": {
     "since": "2026-12-21T19:49:08+00:00",
@@ -256,8 +256,8 @@
     "status": "ok"
   },
   "slack": {
-    "since": "2026-12-21T20:03:02+00:00",
-    "status": "ok"
+    "since": "2026-12-29T15:58:35+00:00",
+    "status": "degraded"
   },
   "smartsheet": {
     "since": "2026-12-24T15:25:47+00:00",
