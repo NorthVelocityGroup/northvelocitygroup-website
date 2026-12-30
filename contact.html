@@ -92,7 +92,8 @@
         </label>
       </div>
       <label>How can we help?
-        <textarea name="Message" rows="5" required placeholder="A sentence or two on what you're working through is plenty to start."></textarea>
+        <textarea name="Message" rows="5" required minlength="50" placeholder="A sentence or two on what you're working through is plenty to start."></textarea>
+        <span class="form-note">At least 50 characters.</span>
       </label>
       <div class="h-captcha" data-captcha="true"></div>
       <button type="submit" class="btn btn-solid">Build Momentum<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -232,8 +233,34 @@ input:focus, textarea:focus{ border-color:var(--gold); outline:none; }
     sendBtn.style.cursor = '';
     sendLabel.textContent = sendDefault;
   }
+  // Throwaway email domains (public CC0 list: github.com/disposable-email-domains).
+  // If the list cannot load, the form still works without this one check.
+  const blockedDomains = fetch('disposable-domains.txt')
+    .then(r => r.ok ? r.text() : '')
+    .then(t => new Set(t.split(/\r?\n/).filter(Boolean)))
+    .catch(() => new Set());
+
+  async function findProblem(data){
+    const text = name => (data.get(name) || '').trim();
+    if (text('Full Name').length < 2) return 'Please enter your full name.';
+    if (text('Company').length < 2) return 'Please enter your company name.';
+    const parts = text('Email').toLowerCase().split('@').pop().split('.');
+    const blocked = await blockedDomains;
+    // Check the domain and its parents, so subdomains are caught too.
+    for (let i = 0; i < parts.length - 1; i++) {
+      if (blocked.has(parts.slice(i).join('.'))) {
+        return 'Please use a permanent email address. Temporary addresses are not accepted.';
+      }
+    }
+    if (text('Message').length < 50) return 'Please tell us a little more (at least 50 characters).';
+    return '';
+  }
+
   contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const problem = await findProblem(new FormData(contactForm));
+    formStatus.textContent = problem;
+    if (problem) return;
     const data = new FormData(contactForm);
     if (!data.get('h-captcha-response')) {
       formStatus.textContent = 'Please complete the captcha check above, then press Send.';
