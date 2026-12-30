@@ -1,11 +1,11 @@
 {
   "adobe": {
-    "since": "2026-12-27T15:35:13+00:00",
-    "status": "ok"
+    "since": "2026-12-30T17:32:08+00:00",
+    "status": "degraded"
   },
   "akamai": {
-    "since": "2026-12-29T15:58:35+00:00",
-    "status": "ok"
+    "since": "2026-12-30T17:32:08+00:00",
+    "status": "degraded"
   },
   "anthropic-claude": {
     "since": "2026-12-21T19:55:43+00:00",
@@ -24,8 +24,8 @@
     "status": "ok"
   },
   "autodesk": {
-    "since": "2026-12-28T05:52:11+00:00",
-    "status": "ok"
+    "since": "2026-12-30T17:32:08+00:00",
+    "status": "outage"
   },
   "aws": {
     "since": "2026-12-21T20:03:02+00:00",
@@ -256,8 +256,8 @@
     "status": "ok"
   },
   "slack": {
-    "since": "2026-12-29T15:58:35+00:00",
-    "status": "degraded"
+    "since": "2026-12-30T17:32:08+00:00",
+    "status": "ok"
   },
   "smartsheet": {
     "since": "2026-12-24T15:25:47+00:00",
