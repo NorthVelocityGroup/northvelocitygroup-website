@@ -1,15 +1,15 @@
 {
   "adobe": {
-    "since": "2026-12-31T11:37:47+00:00",
-    "status": "degraded"
+    "since": "2026-12-31T19:02:49+00:00",
+    "status": "ok"
   },
   "akamai": {
     "since": "2026-12-30T22:58:18+00:00",
     "status": "ok"
   },
   "anthropic-claude": {
-    "since": "2026-12-21T19:55:43+00:00",
-    "status": "ok"
+    "since": "2026-12-31T19:02:49+00:00",
+    "status": "degraded"
   },
   "apple-developer": {
     "since": "2026-12-24T07:54:05+00:00",
@@ -216,8 +216,8 @@
     "status": "degraded"
   },
   "pagerduty": {
-    "since": "2026-12-31T11:37:47+00:00",
-    "status": "degraded"
+    "since": "2026-12-31T19:02:49+00:00",
+    "status": "ok"
   },
   "palo-alto-networks": {
     "since": "2026-12-21T19:49:08+00:00",
@@ -232,8 +232,8 @@
     "status": "ok"
   },
   "ringcentral": {
-    "since": "2026-12-31T11:37:47+00:00",
-    "status": "degraded"
+    "since": "2026-12-31T19:02:49+00:00",
+    "status": "ok"
   },
   "rovo": {
     "since": "2026-12-24T15:25:47+00:00",
