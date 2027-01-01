@@ -124,8 +124,8 @@
     "status": "ok"
   },
   "hetzner": {
-    "since": "2026-12-31T11:37:47+00:00",
-    "status": "maintenance"
+    "since": "2027-01-01T22:16:14+00:00",
+    "status": "ok"
   },
   "hubspot": {
     "since": "2026-12-21T19:49:08+00:00",
@@ -280,8 +280,8 @@
     "status": "ok"
   },
   "twilio": {
-    "since": "2027-01-01T07:40:57+00:00",
-    "status": "degraded"
+    "since": "2027-01-01T22:16:14+00:00",
+    "status": "ok"
   },
   "uipath": {
     "since": "2026-12-25T15:14:12+00:00",
