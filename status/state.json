@@ -8,8 +8,8 @@
     "status": "ok"
   },
   "anthropic-claude": {
-    "since": "2026-12-31T19:02:49+00:00",
-    "status": "degraded"
+    "since": "2027-01-01T07:40:57+00:00",
+    "status": "ok"
   },
   "apple-developer": {
     "since": "2026-12-24T07:54:05+00:00",
@@ -280,8 +280,8 @@
     "status": "ok"
   },
   "twilio": {
-    "since": "2027-01-01T00:39:13+00:00",
-    "status": "ok"
+    "since": "2027-01-01T07:40:57+00:00",
+    "status": "degraded"
   },
   "uipath": {
     "since": "2026-12-25T15:14:12+00:00",
