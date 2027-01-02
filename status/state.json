@@ -220,8 +220,8 @@
     "status": "ok"
   },
   "palo-alto-networks": {
-    "since": "2027-01-01T00:39:13+00:00",
-    "status": "outage"
+    "since": "2027-01-02T09:59:39+00:00",
+    "status": "degraded"
   },
   "ptc-windchill": {
     "since": "2026-12-24T15:02:41+00:00",
@@ -280,8 +280,8 @@
     "status": "ok"
   },
   "twilio": {
-    "since": "2027-01-01T22:16:14+00:00",
-    "status": "ok"
+    "since": "2027-01-02T09:59:39+00:00",
+    "status": "degraded"
   },
   "uipath": {
     "since": "2026-12-25T15:14:12+00:00",
