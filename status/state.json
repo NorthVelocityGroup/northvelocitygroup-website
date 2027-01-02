@@ -280,8 +280,8 @@
     "status": "ok"
   },
   "twilio": {
-    "since": "2027-01-02T09:59:39+00:00",
-    "status": "degraded"
+    "since": "2027-01-02T16:52:05+00:00",
+    "status": "ok"
   },
   "uipath": {
     "since": "2026-12-25T15:14:12+00:00",
